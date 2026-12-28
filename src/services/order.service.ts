@@ -167,7 +167,10 @@ export async function listOrders(f: { q?: string; status?: OrderStatus; from?: s
         status: true,
         total: true,
         createdAt: true,
-        items: { select: { productName: true, quantity: true } },
+        items: {
+          orderBy: [{ createdAt: "asc" }, { id: "asc" }],
+          select: { productName: true, imageUrl: true, quantity: true },
+        },
       },
     }),
   ]);
@@ -181,6 +184,7 @@ export async function listOrders(f: { q?: string; status?: OrderStatus; from?: s
       total: o.total.toNumber(),
       createdAt: o.createdAt,
       itemCount: o.items.reduce((s, i) => s + i.quantity, 0),
+      firstImageUrl: o.items[0]?.imageUrl ?? null,
       firstItem: o.items[0]?.productName ?? "—",
       extraItems: Math.max(0, o.items.length - 1),
     })),
@@ -188,7 +192,7 @@ export async function listOrders(f: { q?: string; status?: OrderStatus; from?: s
 }
 
 export async function getOrderDetail(id: string) {
-  const o = await db.order.findUnique({ where: { id }, include: { items: { orderBy: { createdAt: "asc" } } } });
+  const o = await db.order.findUnique({ where: { id }, include: { items: { orderBy: [{ createdAt: "asc" }, { id: "asc" }] } } });
   if (!o) return null;
   return {
     id: o.id,
@@ -209,6 +213,7 @@ export async function getOrderDetail(id: string) {
       productId: i.productId,
       productName: i.productName,
       productSku: i.productSku,
+      imageUrl: i.imageUrl,
       size: i.size,
       colorName: i.colorName,
       quantity: i.quantity,

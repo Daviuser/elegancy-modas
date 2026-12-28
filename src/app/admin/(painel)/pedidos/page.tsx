@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { OrderItemPhoto } from "@/components/admin/OrderItemPhoto";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
@@ -62,7 +63,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
             <li key={o.id}>
               <Link
                 href={`/admin/pedidos/${o.id}`}
-                className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 p-4 transition-colors hover:bg-beige-100/50 sm:px-6 md:grid-cols-[7rem_minmax(0,1.2fr)_minmax(0,1.6fr)_8rem_10rem] md:items-center"
+                className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 p-4 transition-colors hover:bg-beige-100/50 sm:px-6 md:grid-cols-[5.5rem_10rem_minmax(0,1fr)_minmax(0,1.5fr)_auto] md:items-center"
               >
                 <p className="max-[360px]:col-span-2 font-display text-xl">{formatOrderNumber(o.number)}</p>
                 <div className="max-[360px]:col-span-2 min-[361px]:col-start-2 min-[361px]:row-start-1 min-[361px]:justify-self-end md:col-start-auto md:row-start-auto md:justify-self-start">
@@ -72,10 +73,15 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
                   <p className="truncate">{o.customerName}</p>
                   <p className="text-sm text-ink-soft">{formatDateTime(o.createdAt)}</p>
                 </div>
-                <p className="col-span-2 truncate text-sm text-ink-soft md:col-span-1">
-                  {o.firstItem}
-                  {o.extraItems > 0 ? ` +${o.extraItems}` : ""} · {o.itemCount} un.
-                </p>
+                <div className="col-span-2 my-2 flex min-w-0 items-center gap-3 md:col-span-1 md:my-0">
+                  <OrderItemPhoto src={o.firstImageUrl} />
+                  <div className="min-w-0 text-sm">
+                    <p className="line-clamp-2 font-medium">{o.firstItem}</p>
+                    <p className="mt-1 text-xs text-ink-soft">
+                      {o.extraItems > 0 ? `+${o.extraItems} · ` : ""}{o.itemCount} un.
+                    </p>
+                  </div>
+                </div>
                 <p className="col-span-2 md:col-span-1 md:text-right">{formatBRL(o.total)}</p>
               </Link>
             </li>

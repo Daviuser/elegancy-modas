@@ -3,6 +3,7 @@ import Link from "next/link";
 import { addressLines, maskPhone } from "@/lib/delivery";
 import { notFound } from "next/navigation";
 import { OrderStatusActions } from "@/components/admin/OrderStatusActions";
+import { OrderItemPhoto } from "@/components/admin/OrderItemPhoto";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { Badge } from "@/components/ui/Badge";
 import { orderStages, orderStatusLabels, orderStatusTone } from "@/config/orders";
@@ -43,7 +44,8 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
       <section className="rounded-sm border border-beige-200 bg-white">
         <ul className="divide-y divide-beige-200">
           {order.items.map((i) => (
-            <li key={i.id} className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 p-4 sm:px-6">
+            <li key={i.id} className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-1 p-4 sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:px-6">
+              <div className="row-span-2 sm:row-span-1"><OrderItemPhoto src={i.imageUrl} large /></div>
               <div className="min-w-0">
                 {i.productId ? (
                   <Link href={`/admin/produtos/${i.productId}`} className="font-display text-xl hover:text-gold-600">
