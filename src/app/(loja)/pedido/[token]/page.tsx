@@ -45,7 +45,7 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
     : null;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 pb-8 pt-10 sm:px-8 lg:pt-16">
+    <div className="mx-auto max-w-3xl px-4 pb-8 pt-5 sm:pt-10 sm:px-8 lg:pt-16">
       <CheckoutSteps current={3} />
 
       <div className="text-center">
@@ -65,7 +65,7 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
         {url ? (
           <>
             <OpenWhatsAppAuto url={url} enabled={one(sp.novo) === "1"} />
-            <a href={url} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "group mt-8 h-14 px-10 text-[15px]")}>
+            <a href={url} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "group mt-6 min-h-14 h-auto py-3 px-4 text-[15px]")}>
               Abrir WhatsApp com o pedido
               <ArrowUpRight size={18} strokeWidth={1.5} className="transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
@@ -76,7 +76,7 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
         )}
       </div>
 
-      <section className="mt-16 bg-paper-deep p-6 sm:p-8">
+      <section className="mt-8 bg-paper-deep p-4 sm:p-8">
         <h2 className="font-display text-3xl">Seu pedido</h2>
         <ul className="mt-5 divide-y divide-ink/10">
           {order.items.map((i, idx) => (

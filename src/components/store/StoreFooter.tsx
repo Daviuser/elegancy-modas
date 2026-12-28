@@ -12,9 +12,9 @@ export function StoreFooter({ settings, categories }: Props) {
   const link = "link-underline pb-0.5 text-paper/75 hover:text-paper";
 
   return (
-    <footer className="bg-ink text-paper">
+    <footer className="store-footer bg-ink text-paper">
       <div className="mx-auto max-w-[90rem] px-4 pb-10 pt-16 sm:px-8 lg:pt-24">
-        <div className="grid gap-10 wrap-anywhere sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-7 wrap-anywhere sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
             <Emblem size={68} />
             <p className="font-display text-5xl uppercase tracking-widest">
@@ -37,7 +37,7 @@ export function StoreFooter({ settings, categories }: Props) {
 
           <div>
             <p className="font-display text-xl italic text-champagne">Explore</p>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-5 space-y-1 text-sm">
               <li><Link href="/catalogo?ordem=novidades" className={link}>Novidades</Link></li>
               <li><Link href="/catalogo" className={link}>Catálogo completo</Link></li>
               <li><Link href="/carrinho" className={link}>Sacola</Link></li>
@@ -46,7 +46,7 @@ export function StoreFooter({ settings, categories }: Props) {
 
           <div>
             <p className="font-display text-xl italic text-champagne">Categorias</p>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-5 space-y-1 text-sm">
               {categories.slice(0, 7).map((c) => (
                 <li key={c.slug}><Link href={`/catalogo?categoria=${c.slug}`} className={link}>{c.name}</Link></li>
               ))}
@@ -55,7 +55,7 @@ export function StoreFooter({ settings, categories }: Props) {
 
           <div>
             <p className="font-display text-xl italic text-champagne">Contato</p>
-            <ul className="mt-5 space-y-3 text-sm text-paper/75">
+            <ul className="mt-5 space-y-1 text-sm text-paper/75">
               {wa ? <li>WhatsApp +{wa.slice(0, 2)} {wa.slice(2)}</li> : null}
               {settings.email ? (
                 <li><a href={`mailto:${settings.email}`} className={link}>{settings.email}</a></li>

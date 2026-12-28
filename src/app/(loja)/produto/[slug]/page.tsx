@@ -69,15 +69,15 @@ export default async function ProductPage({ params }: Props) {
         <Link href={`/catalogo?categoria=${product.category.slug}`} className="link-underline pb-0.5">{product.category.name}</Link>
       </nav>
 
-      <div className="grid gap-10 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 xl:gap-24">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:gap-16 xl:gap-24">
         <ProductGallery images={product.images} name={product.name} />
 
-        <div className="lg:sticky lg:top-28 lg:self-start">
+        <div className="min-w-0 lg:sticky lg:top-28 lg:self-start">
           <p className="eyebrow text-gold-600">{product.category.name}</p>
-          <h1 className="mt-1 font-display text-[2.6rem] leading-[1.02] sm:text-6xl">{product.name}</h1>
+          <h1 className="mt-1 font-display text-[clamp(2rem,9vw,2.6rem)] leading-[1.02] sm:text-6xl">{product.name}</h1>
           {product.sku ? <p className="mt-3 text-xs text-mute">Ref. {product.sku}</p> : null}
 
-          <div className="mt-7 border-t border-champagne pt-6">
+          <div className="mt-4 border-t border-champagne pt-4">
             <ProductPurchase product={{ name: product.name, price: product.price, promoPrice: product.promoPrice, variants: product.variants }} />
           </div>
 

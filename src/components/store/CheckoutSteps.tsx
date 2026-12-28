@@ -7,7 +7,7 @@ const steps = ["Sacola", "Seus dados", "WhatsApp"];
 /** Indicador das etapas da compra. current: 1 (sacola), 2 (dados), 3 (WhatsApp). */
 export function CheckoutSteps({ current }: { current: 1 | 2 | 3 }) {
   return (
-    <ol className="mb-8 border-b border-line pb-6 flex items-center gap-3 text-sm sm:gap-4" aria-label="Etapas da compra">
+    <ol className="mb-5 border-b border-line pb-4 sm:mb-8 flex items-center gap-2 text-sm sm:gap-4" aria-label="Etapas da compra">
       {steps.map((label, i) => {
         const n = i + 1;
         const done = n < current;

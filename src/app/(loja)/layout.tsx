@@ -1,3 +1,5 @@
+import { Suspense } from "react";
+import { WelcomeIntro } from "@/components/store/WelcomeIntro";
 import { CartProvider } from "@/components/store/CartProvider";
 import { StoreFooter } from "@/components/store/StoreFooter";
 import { StoreHeader } from "@/components/store/StoreHeader";
@@ -7,7 +9,18 @@ import { listNavCategories } from "@/services/store.service";
 // A loja lê produtos reais do banco a cada requisição (sempre atualizada).
 export const dynamic = "force-dynamic";
 
-export default async function StoreLayout({ children }: { children: React.ReactNode }) {
+export default function StoreLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <WelcomeIntro />
+      <Suspense fallback={<p className="p-8 text-center" role="status">Carregando a loja…</p>}>
+        <StoreContent>{children}</StoreContent>
+      </Suspense>
+    </>
+  );
+}
+
+async function StoreContent({ children }: { children: React.ReactNode }) {
   const [settings, categories] = await Promise.all([getStoreSettings(), listNavCategories()]);
   return (
     <CartProvider>

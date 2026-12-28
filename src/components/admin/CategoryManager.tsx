@@ -83,7 +83,7 @@ export function CategoryManager({ categories }: { categories: CategoryItem[] }) 
         <ul className="divide-y divide-beige-200 rounded-sm border border-beige-200 bg-white">
           {categories.map((c) => (
             <li key={c.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 p-4 sm:px-6">
-              <div className="min-w-0 flex-1">
+              <div className="min-w-0 basis-full sm:flex-1">
                 <p className="flex flex-wrap items-center gap-2">
                   <span className="font-display text-xl">{c.name}</span>
                   {c.active ? <Badge tone="gold">Ativa</Badge> : <Badge tone="muted">Inativa</Badge>}
@@ -96,16 +96,16 @@ export function CategoryManager({ categories }: { categories: CategoryItem[] }) 
                 <Button
                   type="button"
                   variant="ghost"
-                  className="h-10 px-3"
+                  className="min-h-11 px-3"
                   disabled={pending}
                   onClick={() => run(() => setCategoryActiveAction(c.id, !c.active), false)}
                 >
                   {c.active ? "Desativar" : "Ativar"}
                 </Button>
-                <Button type="button" variant="ghost" className="h-10 px-3" aria-label={`Editar ${c.name}`} onClick={() => openForm({ mode: "edit", category: c })}>
+                <Button type="button" variant="ghost" className="min-h-11 px-3" aria-label={`Editar ${c.name}`} onClick={() => openForm({ mode: "edit", category: c })}>
                   <Pencil size={16} />
                 </Button>
-                <Button type="button" variant="ghost" className="h-10 px-3" aria-label={`Excluir ${c.name}`} onClick={() => setState({ mode: "delete", category: c })}>
+                <Button type="button" variant="ghost" className="min-h-11 px-3" aria-label={`Excluir ${c.name}`} onClick={() => setState({ mode: "delete", category: c })}>
                   <Trash2 size={16} />
                 </Button>
               </div>

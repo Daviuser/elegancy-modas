@@ -29,7 +29,7 @@ export default async function HomePage() {
 
 
       {home.categories.length > 0 ? (
-        <section className="mx-auto max-w-[90rem] px-4 pt-20 sm:px-8 lg:pt-28">
+        <section className="mx-auto max-w-[90rem] px-4 pt-12 sm:px-8 lg:pt-28">
           <Reveal>
             <SectionHeading kicker="Por categoria" title="Explore a coleção" />
           </Reveal>
@@ -44,7 +44,7 @@ export default async function HomePage() {
                       className={cn("group relative block overflow-hidden bg-paper-deep", big ? "aspect-[4/3] lg:aspect-auto lg:h-full" : home.categories.length === 1 ? "aspect-[4/3] lg:aspect-[3/1]" : "aspect-[4/5]")}
                     >
                       {c.imageUrl ? (
-                        <Image src={c.imageUrl} alt="" fill sizes={big ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, 50vw"} className="object-cover transition-transform duration-[1200ms] ease-soft group-hover:scale-[1.04]" />
+                        <Image src={c.imageUrl} alt="" fill sizes={big ? "(min-width:1024px) 50vw, 100vw" : "(min-width:1024px) 25vw, 50vw"} className="object-contain transition-transform duration-500 ease-soft group-hover:scale-[1.04]" />
                       ) : (
                         <span className="absolute inset-0 grid place-items-center font-display text-8xl italic text-paper">{c.name.slice(0, 1)}</span>
                       )}
@@ -62,16 +62,15 @@ export default async function HomePage() {
       ) : null}
 
       {home.newest.length > 0 ? (
-        <section className="mx-auto max-w-[90rem] pt-20 sm:px-8 lg:pt-28">
+        <section className="mx-auto max-w-[90rem] pt-12 sm:px-8 lg:pt-28">
           <Reveal className="px-4 sm:px-0">
             <SectionHeading kicker="Acabou de chegar" title="Novidades" href="/catalogo?ordem=novidades" />
           </Reveal>
           <Reveal>
-            {/* Celular: carrossel com rolagem e encaixe. Desktop: grade. */}
-            <ul className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:gap-5 sm:px-0 lg:grid lg:grid-cols-4 lg:gap-x-5 lg:gap-y-12 lg:overflow-visible">
-              {home.newest.map((p, i) => (
-                <li key={p.id} className="w-[66%] shrink-0 snap-start sm:w-[40%] lg:w-auto">
-                  <ProductCard product={p} priority={i < 2} />
+            <ul className="grid grid-cols-2 gap-x-3 gap-y-6 px-4 sm:grid-cols-3 sm:gap-5 sm:px-0 lg:grid-cols-4 lg:gap-y-12">
+              {home.newest.map((p) => (
+                <li key={p.id}>
+                  <ProductCard product={p} />
                 </li>
               ))}
             </ul>
@@ -80,7 +79,7 @@ export default async function HomePage() {
       ) : null}
 
       {home.featured.length > 0 ? (
-        <section className="mx-auto max-w-[90rem] px-4 pt-20 sm:px-8 lg:pt-28">
+        <section className="mx-auto max-w-[90rem] px-4 pt-12 sm:px-8 lg:pt-28">
           <Reveal>
             <SectionHeading kicker="Nossa seleção" title="Em destaque" />
           </Reveal>
@@ -89,7 +88,7 @@ export default async function HomePage() {
               {home.featured.map((p, i) => {
                 const big = bigFeature && i === 0;
                 return (
-                  <li key={p.id} className={cn(big && "col-span-2 lg:row-span-2")}>
+                  <li key={p.id} className={cn(big && "lg:col-span-2 lg:row-span-2")}>
                     <ProductCard product={p} variant={big ? "feature" : "default"} />
                   </li>
                 );
@@ -99,7 +98,7 @@ export default async function HomePage() {
         </section>
       ) : null}
 
-      <div className="mt-20"><InfoStrip /></div>
+      <div className="mt-12"><InfoStrip /></div>
       <section className="bg-paper-deep">
         <Reveal className="mx-auto flex max-w-[90rem] flex-col items-start justify-between gap-8 px-4 py-16 sm:px-8 lg:flex-row lg:items-center lg:py-24">
           <h2 className="max-w-2xl font-display text-4xl leading-[1.05] sm:text-6xl">

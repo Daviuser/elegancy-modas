@@ -44,7 +44,7 @@ export function CheckoutView() {
 
   if (loading || !cart.ready) {
     return (
-      <div className="grid gap-12 lg:grid-cols-[1fr_28rem]" role="status" aria-busy>
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_28rem]" role="status" aria-busy>
         <span className="sr-only">Carregando…</span>
         <div className="h-48 animate-pulse bg-paper-deep" />
         <div className="h-80 animate-pulse bg-paper-deep" />
@@ -92,11 +92,11 @@ export function CheckoutView() {
   }
 
   return (
-    <form onSubmit={submit} className="grid gap-12 lg:grid-cols-[1fr_28rem] lg:gap-20">
-      <div className="space-y-12">
+    <form onSubmit={submit} className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_28rem] lg:gap-20">
+      <div className="space-y-4 lg:space-y-10">
         <section>
           <h2 className="font-display text-3xl">Como podemos te chamar?</h2>
-          <div className="mt-6 max-w-lg">
+          <div className="mt-3 max-w-lg">
             <label htmlFor="customer-name" className="text-sm text-ink-soft">Seu nome</label>
             <input
               id="customer-name"
@@ -114,9 +114,9 @@ export function CheckoutView() {
           </div>
         </section>
 
-        <section>
-          <h2 className="font-display text-3xl">Como funciona</h2>
-          <ol className="mt-6 max-w-lg space-y-5">
+        <details className="border-y border-line">
+          <summary className="flex min-h-12 items-center justify-between font-medium">Como funciona o pedido?<span aria-hidden>＋</span></summary>
+          <ol className="mt-3 max-w-lg space-y-3 pb-4">
             {howItWorks.map((text, i) => (
               <li key={text} className="flex gap-4">
                 <span className="font-display text-3xl italic leading-none text-sea">{i + 1}</span>
@@ -124,16 +124,16 @@ export function CheckoutView() {
               </li>
             ))}
           </ol>
-        </section>
+        </details>
 
-        <Link href="/carrinho" className="link-underline inline-flex w-fit items-center gap-2 pb-0.5 text-sm">
+        <Link href="/carrinho" className="link-underline inline-flex min-h-11 w-fit items-center gap-2 pb-0.5 text-sm">
           <ArrowLeft size={15} strokeWidth={1.4} /> Voltar para a sacola
         </Link>
       </div>
 
       <aside className="h-fit border-t-4 border-champagne bg-white/70 shadow-sm p-5 sm:p-8 lg:sticky lg:top-28">
         <h2 className="font-display text-3xl">Resumo do pedido</h2>
-        <ul className="mt-6 divide-y divide-ink/10">
+        <ul className="mt-2 divide-y divide-ink/10">
           {lines.map((l) => (
             <li key={l.variantId} className="grid grid-cols-[48px_minmax(0,1fr)_auto] gap-2 wrap-anywhere sm:grid-cols-[64px_1fr_auto] sm:gap-4 py-4">
               <div className="relative aspect-[3/4] overflow-hidden bg-paper">
@@ -150,7 +150,7 @@ export function CheckoutView() {
           ))}
         </ul>
 
-        <div className="mt-2 flex items-baseline justify-between border-t border-ink/15 pt-5">
+        <div className="mt-2 flex flex-wrap items-baseline justify-between border-t border-ink/15 pt-5">
           <span>Total</span>
           <span className="font-display text-4xl">{formatBRL(total)}</span>
         </div>
@@ -171,7 +171,7 @@ export function CheckoutView() {
           disabled={sending || hasIssues || !nameOk}
           aria-busy={sending}
           className={cn(
-            "mt-6 inline-flex h-14 w-full items-center justify-center gap-3 px-4 text-[13px] tracking-[0.08em] text-paper",
+            "mt-5 inline-flex min-h-14 py-3 rounded-lg w-full items-center justify-center gap-3 px-4 text-[15px] font-semibold text-paper",
             "transition-[background-color,transform] duration-300 ease-soft active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50",
             sending ? "bg-sea" : "bg-ink hover:bg-sea",
           )}
@@ -184,7 +184,7 @@ export function CheckoutView() {
           ) : (
             <>
               <MessageCircle size={18} strokeWidth={1.5} />
-              FINALIZAR PEDIDO PELO WHATSAPP
+              Finalizar pelo WhatsApp
             </>
           )}
         </button>

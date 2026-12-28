@@ -38,7 +38,7 @@ function NavList({ pathname }: { pathname: string }) {
 
 function SidebarContent({ admin, pathname }: { admin: Props["admin"]; pathname: string }) {
   return (
-    <div className="flex h-full flex-col overflow-y-auto bg-ink text-paper">
+    <div className="flex h-full flex-col overflow-y-auto pt-[var(--safe-top)] pb-[var(--safe-bottom)] bg-ink text-paper">
       <div className="flex items-center gap-3 pl-5 pr-12 py-7 text-champagne">
         <Emblem size={64} className="h-auto w-10" />
         <span className="font-display text-xl tracking-wide">Solare Beach Fashion</span>
@@ -75,13 +75,13 @@ export function AdminShell({ admin, children }: Props) {
       </aside>
 
       {/* Mobile: barra superior + gaveta */}
-      <header className="sticky top-0 z-20 flex h-14 items-center justify-between border-b border-beige-200 bg-white px-4 lg:hidden">
+      <header className="sticky top-0 z-20 flex h-[calc(3.5rem+var(--safe-top))] pt-[var(--safe-top)] items-center justify-between border-b border-beige-200 bg-white px-4 lg:hidden">
         <span className="font-display text-lg tracking-wide">Painel Solare Beach Fashion</span>
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Abrir menu"
-          className="grid h-10 w-10 place-items-center rounded-sm hover:bg-beige-100"
+          className="grid h-11 w-11 place-items-center rounded-sm hover:bg-beige-100"
         >
           <Menu size={20} strokeWidth={1.5} />
         </button>
@@ -110,7 +110,7 @@ export function AdminShell({ admin, children }: Props) {
             type="button"
             onClick={() => setOpen(false)}
             aria-label="Fechar menu"
-            className="absolute right-3 top-3 text-champagne hover:text-ink z-10 grid h-10 w-10 place-items-center rounded-sm hover:bg-beige-100"
+            className="absolute right-3 top-[calc(.75rem+var(--safe-top))] text-champagne hover:text-ink z-10 grid h-11 w-11 place-items-center rounded-sm hover:bg-beige-100"
           >
             <X size={20} strokeWidth={1.5} />
           </button>

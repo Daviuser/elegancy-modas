@@ -193,7 +193,7 @@ export function ProductForm({ categories, product }: Props) {
         </p>
       ) : null}
 
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-beige-200 bg-white/95 px-5 py-3 backdrop-blur lg:left-64">
+      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-beige-200 bg-white px-[max(1rem,var(--safe-side))] pt-3 pb-[max(.75rem,var(--safe-bottom))] lg:left-64">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 sm:px-3">
           <div>{isEdit && product ? <ProductDeleteButton id={product.id} name={product.name} /> : null}</div>
           <div className="flex gap-3">

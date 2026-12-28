@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -19,19 +19,21 @@ const sorts = [
   { value: "maior", label: "Maior preço" },
 ] as const;
 
-const input = "h-12 w-full border-b border-line bg-transparent text-base placeholder:text-mute/70 focus:border-ink focus:outline-none";
+const input = "h-12 min-w-0 w-full border-b border-line bg-transparent text-base placeholder:text-mute/70 focus:border-ink focus:outline-none";
 
 /** Painel lateral de filtros. Continua sendo um formulário GET comum (funciona sem estado no servidor). */
 export function CatalogFilters({ categoria, q, min, max, ordem, activeCount }: Props) {
+  const panel = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
-    window.addEventListener("keydown", onKey);
+    const dialog = panel.current;
+    if (!open || !dialog) return;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
     return () => {
+      dialog.close();
       document.body.style.overflow = "";
-      window.removeEventListener("keydown", onKey);
     };
   }, [open]);
 
@@ -47,13 +49,13 @@ export function CatalogFilters({ categoria, q, min, max, ordem, activeCount }: P
         {activeCount > 0 ? <span className="grid h-5 min-w-5 place-items-center rounded-full bg-sea px-1 text-[11px] text-paper">{activeCount}</span> : null}
       </button>
 
-      <div className={cn("fixed inset-0 z-50", open ? "visible" : "invisible delay-300")} aria-hidden={!open}>
-        <button type="button" tabIndex={-1} aria-label="Fechar filtros" onClick={() => setOpen(false)} className={cn("absolute inset-0 bg-ink/35 transition-opacity duration-300", open ? "opacity-100" : "opacity-0")} />
-        <aside
-          role="dialog"
+      <dialog ref={panel} onCancel={() => setOpen(false)} aria-label="Filtros" className="fixed inset-0 m-0 h-dvh max-h-dvh w-full max-w-full overflow-hidden bg-transparent backdrop:bg-ink/35">
+        <button type="button" tabIndex={-1} aria-label="Fechar filtros" onClick={() => setOpen(false)} className={cn("absolute inset-0 transition-opacity duration-300", open ? "opacity-100" : "opacity-0")} />
+        <section
+          data-closed={!open || undefined}
           aria-label="Filtros"
           className={cn(
-            "absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-paper shadow-2xl transition-transform duration-500 ease-soft",
+            "filter-sheet absolute inset-y-0 right-0 flex w-full max-w-md flex-col bg-paper shadow-2xl transition-transform duration-300 ease-soft",
             open ? "translate-x-0" : "translate-x-full",
           )}
         >
@@ -87,7 +89,7 @@ export function CatalogFilters({ categoria, q, min, max, ordem, activeCount }: P
 
               <fieldset>
                 <legend className="text-sm text-ink-soft">Faixa de preço (R$)</legend>
-                <div className="mt-2 grid grid-cols-2 gap-6">
+                <div className="mt-2 grid grid-cols-2 gap-3">
                   <input name="min" aria-label="Preço mínimo" inputMode="decimal" defaultValue={min} placeholder="Mínimo" tabIndex={open ? 0 : -1} className={input} />
                   <input name="max" aria-label="Preço máximo" inputMode="decimal" defaultValue={max} placeholder="Máximo" tabIndex={open ? 0 : -1} className={input} />
                 </div>
@@ -103,8 +105,8 @@ export function CatalogFilters({ categoria, q, min, max, ordem, activeCount }: P
               </button>
             </div>
           </form>
-        </aside>
-      </div>
+        </section>
+      </dialog>
     </>
   );
 }

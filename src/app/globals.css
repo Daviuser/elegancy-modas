@@ -25,7 +25,7 @@
   --animate-rise: rise 0.9s var(--ease-soft) both;
   --animate-settle: settle 1.4s var(--ease-soft) both;
   --animate-fade: fade 0.5s ease-out both;
-  --animate-page: fade 0.35s ease-out both;
+  --animate-page: fade 0.22s ease-out backwards;
   --animate-pop: pop 0.4s var(--ease-soft);
   --animate-draw: draw 0.7s ease-out both;
   --animate-progress: progress 1s linear both;
@@ -70,7 +70,7 @@
     color: var(--color-ink);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
-    overflow-x: clip; /* garante ausência de rolagem horizontal sem quebrar elementos sticky */
+    overflow-wrap: anywhere;
   }
   ::selection { background: var(--color-sea); color: var(--color-paper); }
   :focus-visible { outline: 2px solid var(--color-sea); outline-offset: 3px; }
@@ -132,7 +132,7 @@ details[open] > .details-panel { animation: rise 0.45s var(--ease-soft) both; }
   align-items: center;
 }
 .hero-copy {
-  padding: 2rem 6vw 2.75rem;
+  padding: 1.5rem 5vw 2rem;
   overflow-wrap: anywhere;
 }
 .hero-copy em { color: var(--color-champagne); }
@@ -140,7 +140,7 @@ details[open] > .details-panel { animation: rise 0.45s var(--ease-soft) both; }
   position: relative;
   overflow: hidden;
   order: -1;
-  height: clamp(17rem, 46svh, 33rem);
+  height: clamp(16rem, 46svh, 33rem);
   animation: fade .7s ease-out both;
 }
 @media (min-width: 48rem) {
@@ -156,4 +156,64 @@ details[open] > .details-panel { animation: rise 0.45s var(--ease-soft) both; }
   button:enabled { cursor: pointer; }
   h1, h2, h3 { overflow-wrap: anywhere; }
   :focus-visible { outline-color: #ad8746; }
+}
+
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-side: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+}
+html { scroll-padding-top: calc(4rem + var(--safe-top)); }
+body { padding-inline: var(--safe-side); }
+.store-nav, .filter-sheet, .store-drawer { padding-top: var(--safe-top); }
+.store-drawer {
+  inset: 0 auto 0 0;
+  margin: 0;
+  width: min(100%, 26rem);
+  max-width: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding-inline: var(--safe-side);
+  padding-bottom: var(--safe-bottom);
+  overscroll-behavior: contain;
+}
+.store-drawer[open] { animation: slide-in .25s var(--ease-soft); }
+@keyframes sheet-up { from { transform: translateY(100%); } }
+@keyframes slide-in { from { transform: translateX(-100%); } }
+.store-footer { padding-bottom: var(--safe-bottom); }
+.store-footer li a { display: inline-flex; align-items: center; min-height: 44px; }
+.hero-photo img { object-fit: contain; }
+.hero-photo { background: var(--color-paper-deep); }
+picture.hero-photo { background: var(--color-ink); }
+.purchase-bar { padding-inline: max(1rem, var(--safe-side)); }
+@media (max-width: 63.999rem) {
+  html:has(.purchase-bar, .cart-dock) { scroll-padding-bottom: calc(6rem + var(--safe-bottom)); }
+  body:has(.purchase-bar, .cart-dock) .store-footer { padding-bottom: calc(6rem + var(--safe-bottom)); }
+  .cart-dock {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: minmax(5rem, auto) minmax(9rem, 1fr);
+    align-items: center;
+    gap: .75rem;
+    background: var(--color-paper);
+    border-top: 1px solid var(--color-line);
+    padding: .75rem max(1rem, var(--safe-side)) max(.75rem, var(--safe-bottom));
+  }
+  .cart-next { margin: 0; padding-inline: .5rem; min-height: 3rem; border-radius: .5rem; font-size: .875rem; }
+  .cart-next svg { display: none; }
+  .filter-sheet { padding-inline: var(--safe-side); }
+  input:not([type=radio],[type=checkbox]), select, textarea { font-size: max(1rem, 16px); min-width: 0; }
+  button, a { touch-action: manipulation; }
+}
+@media (max-width: 47.999rem) {
+  .hero-copy h1 { margin-top: .5rem; }
+  .hero-copy h1 br { display: none; }
+  .hero-copy h1 em::before { content: " "; }
+  .hero-copy .animate-rise, [data-reveal="shown"] { animation-delay: 0s !important; animation-duration: .35s; transition-duration: .35s; }
+  picture.hero-photo { height: auto; }
+  picture.hero-photo img { position: static !important; height: auto !important; max-height: 60svh; }
+  .filter-sheet { border-radius: 1rem 1rem 0 0; top: max(3dvh,var(--safe-top)); padding-top: 0; }
+  dialog[open] .filter-sheet { animation: sheet-up .22s var(--ease-soft); }
 }

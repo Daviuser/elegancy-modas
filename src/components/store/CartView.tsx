@@ -63,7 +63,7 @@ export function CartView() {
   const count = lines.reduce((s, l) => s + l.quantity, 0);
 
   return (
-    <div className="grid gap-12 lg:grid-cols-[1fr_24rem] lg:gap-16">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_24rem] lg:gap-16">
       <ul className="border-t border-line">
         {lines.map((l) => (
           <li
@@ -74,7 +74,7 @@ export function CartView() {
             )}
           >
             <div className="min-h-0 overflow-hidden">
-              <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-4 py-6 sm:grid-cols-[128px_1fr] sm:gap-6">
+              <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-4 py-4 sm:grid-cols-[128px_1fr] sm:gap-6">
                 <Link href={`/produto/${l.slug}`} className="relative block aspect-[3/4] overflow-hidden bg-paper-deep">
                   {l.imageUrl ? <Image src={l.imageUrl} alt={l.name} fill sizes="128px" className="object-cover" /> : null}
                 </Link>
@@ -93,7 +93,7 @@ export function CartView() {
                   {l.issue ? <p className="animate-shake mt-2 text-sm text-sea" role="alert">{l.issue}</p> : null}
 
                   <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-5">
-                    <div className="flex items-center border border-line" role="group" aria-label={`Quantidade de ${l.name}`}>
+                    <div className="flex items-center rounded-lg border border-line" role="group" aria-label={`Quantidade de ${l.name}`}>
                       <button type="button" aria-label="Diminuir quantidade" className="grid h-11 w-11 place-items-center transition-colors hover:text-sea active:scale-90" onClick={() => cart.setQuantity(l.variantId, l.quantity - 1)}>
                         <Minus size={15} strokeWidth={1.5} />
                       </button>
@@ -114,12 +114,12 @@ export function CartView() {
         ))}
       </ul>
 
-      <aside className="h-fit border-t-4 border-champagne bg-white/70 shadow-sm p-5 sm:p-8 lg:sticky lg:top-28">
+      <aside className="cart-summary h-fit border-t-4 border-champagne bg-white/70 shadow-sm p-5 sm:p-8 lg:sticky lg:top-28">
         <h2 className="font-display text-3xl">Resumo</h2>
         <dl className="mt-6 space-y-3 text-sm">
           <div className="flex justify-between"><dt className="text-ink-soft">{count} {count === 1 ? "item" : "itens"}</dt><dd>{formatBRL(total)}</dd></div>
         </dl>
-        <div className="mt-4 flex items-baseline justify-between border-t border-ink/15 pt-5">
+        <div className="cart-total mt-4 flex flex-wrap items-baseline justify-between border-t border-ink/15 pt-5">
           <span>Total</span>
           <span key={total} className="animate-fade font-display text-4xl">{formatBRL(total)}</span>
         </div>
@@ -127,16 +127,19 @@ export function CartView() {
 
         {hasIssues ? <p className="mt-4 text-sm text-sea" role="alert">Ajuste ou remova os itens indisponíveis para continuar.</p> : null}
 
+        <div className="cart-dock">
+          <div className="lg:hidden"><span className="block text-xs">Total</span><strong>{formatBRL(total)}</strong></div>
         <Link
           href="/checkout"
           aria-disabled={hasIssues}
           tabIndex={hasIssues ? -1 : undefined}
-          className={cn(buttonClass("primary", "group mt-6 h-14 w-full text-[15px]"), hasIssues && "pointer-events-none opacity-50")}
+          className={cn(buttonClass("primary", "cart-next group mt-5 min-h-14 h-auto py-2 w-full text-[15px]"), hasIssues && "pointer-events-none opacity-50")}
         >
-          Ir para a finalização
+          Finalizar pedido
           <ArrowRight size={18} strokeWidth={1.5} className="transition-transform duration-300 ease-soft group-hover:translate-x-1" />
         </Link>
-        <Link href="/catalogo" className="link-underline mt-5 block w-fit pb-0.5 text-sm">Continuar comprando</Link>
+        </div>
+        <Link href="/catalogo" className="link-underline mt-2 inline-flex min-h-11 items-center w-fit pb-0.5 text-sm">Continuar comprando</Link>
       </aside>
     </div>
   );

@@ -21,18 +21,18 @@ export function HeroCopy({
   return (
     <div className="hero-copy">
       <p className="animate-rise eyebrow text-champagne">Moda praia</p>
-      <h1 className="animate-rise mt-4 font-display text-[3.4rem] leading-[0.96] sm:text-7xl xl:text-[6rem]" style={{ animationDelay: "80ms" }}>
+      <h1 className="animate-rise mt-4 font-display text-[clamp(2.5rem,12vw,3.4rem)] leading-[0.96] sm:text-7xl xl:text-[6rem]" style={{ animationDelay: "80ms" }}>
         {title}
       </h1>
-      <p className="animate-rise mt-6 max-w-md text-base leading-relaxed text-paper/85" style={{ animationDelay: "180ms" }}>
+      <p className="animate-rise mt-3 max-w-md text-sm sm:mt-6 sm:text-base leading-relaxed text-paper/85" style={{ animationDelay: "180ms" }}>
         {subtitle}
       </p>
-      <div className="animate-rise mt-9 flex flex-wrap items-center gap-x-6 gap-y-4" style={{ animationDelay: "280ms" }}>
-        <Link href={href} className={buttonClass("primary", "group h-13 bg-champagne px-7 text-ink hover:bg-paper")}>
+      <div className="animate-rise mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 sm:mt-9" style={{ animationDelay: "280ms" }}>
+        <Link href={href} className={buttonClass("primary", "group h-12 rounded-lg bg-champagne px-4 sm:px-7 text-ink hover:bg-paper")}>
           {cta}
           <ArrowRight size={18} strokeWidth={1.5} className="transition-transform duration-300 ease-soft group-hover:translate-x-1" />
         </Link>
-        <Link href="/catalogo?ordem=novidades" className="link-underline pb-0.5 text-sm">
+        <Link href="/catalogo?ordem=novidades" className="link-underline inline-flex min-h-11 items-center text-sm">
           Ver novidades
         </Link>
       </div>

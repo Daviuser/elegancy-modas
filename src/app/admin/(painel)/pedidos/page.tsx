@@ -64,8 +64,8 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
                 href={`/admin/pedidos/${o.id}`}
                 className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-1 p-4 transition-colors hover:bg-beige-100/50 sm:px-6 md:grid-cols-[7rem_minmax(0,1.2fr)_minmax(0,1.6fr)_8rem_10rem] md:items-center"
               >
-                <p className="font-display text-xl">{formatOrderNumber(o.number)}</p>
-                <div className="col-start-2 row-start-1 justify-self-end md:col-start-auto md:row-start-auto md:justify-self-start">
+                <p className="max-[360px]:col-span-2 font-display text-xl">{formatOrderNumber(o.number)}</p>
+                <div className="max-[360px]:col-span-2 min-[361px]:col-start-2 min-[361px]:row-start-1 min-[361px]:justify-self-end md:col-start-auto md:row-start-auto md:justify-self-start">
                   <Badge tone={orderStatusTone[o.status]}>{orderStatusLabels[o.status]}</Badge>
                 </div>
                 <div className="col-span-2 min-w-0 md:col-span-1 md:row-start-auto">

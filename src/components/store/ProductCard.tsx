@@ -10,12 +10,12 @@ export function ProductCard({ product, priority = false, variant = "default" }: 
   const feature = variant === "feature";
   const discount = promoPrice !== null ? Math.round((1 - promoPrice / price) * 100) : 0;
   const sizes = feature
-    ? "(min-width:1024px) 50vw, 100vw"
-    : "(min-width:1280px) 22vw, (min-width:768px) 30vw, 60vw";
+    ? "(min-width:1024px) 50vw, (min-width:640px) 33vw, 50vw"
+    : "(min-width:1024px) 25vw, (min-width:640px) 33vw, 50vw";
 
   return (
     <Link href={`/produto/${slug}`} className={cn("group block", feature && "flex h-full flex-col")}>
-      <div className={cn("relative overflow-hidden bg-paper-deep", feature ? "min-h-[26rem] flex-1" : "aspect-[3/4]")}>
+      <div className={cn("relative overflow-hidden bg-paper-deep", feature ? "aspect-[3/4] lg:aspect-auto lg:min-h-[26rem] lg:flex-1" : "aspect-[3/4]")}>
         {imageUrl ? (
           <>
             <Image
@@ -25,18 +25,21 @@ export function ProductCard({ product, priority = false, variant = "default" }: 
               priority={priority}
               sizes={sizes}
               className={cn(
-                "object-cover transition-transform duration-[900ms] ease-soft group-hover:scale-[1.04]",
+                "object-contain transition-transform duration-500 ease-soft group-hover:scale-[1.04]",
                 !available && "opacity-60",
               )}
             />
             {hoverImageUrl && available ? (
-              <Image
-                src={hoverImageUrl}
-                alt=""
-                fill
-                sizes={sizes}
-                className="object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-100"
-              />
+              <picture>
+                <source media="(hover: none)" srcSet="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs=" />
+                <Image
+                  src={hoverImageUrl}
+                  alt=""
+                  fill
+                  sizes={sizes}
+                  className="hidden object-contain opacity-0 [@media(hover:hover)]:block transition-opacity duration-500 group-hover:opacity-100"
+                />
+              </picture>
             ) : null}
           </>
         ) : (
@@ -52,8 +55,8 @@ export function ProductCard({ product, priority = false, variant = "default" }: 
         </div>
       </div>
 
-      <div className="mt-4 border-b border-line pb-4">
-        <h3 className={cn("wrap-anywhere font-display font-medium leading-snug transition-colors duration-300 group-hover:text-sea", feature ? "text-3xl" : "text-xl sm:text-2xl")}>
+      <div className="mt-2.5 border-b border-line pb-3 sm:mt-4">
+        <h3 className={cn("wrap-anywhere font-display font-medium leading-snug transition-colors duration-300 group-hover:text-sea", "text-[1.13rem] leading-tight sm:text-2xl", feature && "lg:text-3xl")}>
           {name}
         </h3>
         <p className="pt-1 tabular-nums text-sm">

@@ -29,7 +29,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
     const el = scroller.current;
     if (!el) return;
     const next = (i + images.length) % images.length;
-    el.scrollTo({ left: next * el.clientWidth, behavior: "smooth" });
+    el.scrollTo({ left: next * el.clientWidth, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   }
 
   if (images.length === 0) {
@@ -41,7 +41,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
   }
 
   return (
-    <div className="lg:grid lg:grid-cols-[5.5rem_1fr] lg:gap-4">
+    <div className={images.length > 1 ? "lg:grid lg:grid-cols-[5.5rem_minmax(0,1fr)] lg:gap-4" : ""}>
       {images.length > 1 ? (
         <ul className="order-first hidden max-h-[75vh] flex-col gap-2.5 overflow-y-auto lg:flex">
           {images.map((img, i) => (
@@ -56,30 +56,30 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
                   i === index ? "outline-ink" : "opacity-70 outline-transparent hover:opacity-100",
                 )}
               >
-                <Image src={img.url} alt="" fill sizes="88px" className="object-cover" />
+                <Image src={img.url} alt="" fill sizes="88px" className="object-contain" />
               </button>
             </li>
           ))}
         </ul>
       ) : null}
 
-      <div className="group relative -mx-4 sm:mx-0">
+      <div className="group relative min-w-0 -mx-4 sm:mx-0">
         <div
           ref={scroller}
           onScroll={onScroll}
-          className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto scroll-smooth"
+          className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain motion-safe:scroll-smooth"
           tabIndex={0}
           aria-label={`Fotos de ${name}`}
         >
           {images.map((img, i) => (
-            <div key={img.id} className="relative aspect-[4/5] w-full shrink-0 snap-center bg-paper-deep">
+            <div key={img.id} className="relative aspect-[4/5] max-h-[65svh] w-full lg:max-h-[78svh] shrink-0 snap-center bg-paper-deep">
               <Image
                 src={img.url}
                 alt={`${name} — foto ${i + 1} de ${images.length}`}
                 fill
                 priority={i === 0}
                 sizes="(min-width:1024px) 45vw, 100vw"
-                className="object-cover"
+                className="object-contain"
               />
             </div>
           ))}
@@ -95,7 +95,7 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
             </button>
             <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center gap-1.5 lg:hidden" aria-hidden>
               {images.map((img, i) => (
-                <span key={img.id} className={cn("h-1.5 rounded-full transition-all duration-300", i === index ? "w-5 bg-paper" : "w-1.5 bg-paper/60")} />
+                <span key={img.id} className={cn("h-1.5 rounded-full transition-colors duration-200", i === index ? "w-3 bg-champagne" : "w-3 bg-ink/50")} />
               ))}
             </div>
           </>

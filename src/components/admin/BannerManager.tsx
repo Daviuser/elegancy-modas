@@ -79,7 +79,7 @@ export function BannerManager({ banners }: { banners: Banner[] }) {
         <Field label="Subtítulo" value={subtitle} onChange={(e) => setSubtitle(e.target.value)} maxLength={160} disabled={saving} />
         <Field label="Link do botão (opcional)" value={linkUrl} onChange={(e) => setLinkUrl(e.target.value)} placeholder="/catalogo" maxLength={300} disabled={saving} />
         <div>
-          <input ref={fileRef} type="file" accept={Object.keys(ALLOWED_IMAGE_TYPES).join(",")} onChange={(e) => pick(e.target.files?.[0] ?? null)} disabled={saving} aria-label="Imagem do banner" className="text-sm" />
+          <input ref={fileRef} type="file" accept={Object.keys(ALLOWED_IMAGE_TYPES).join(",")} onChange={(e) => pick(e.target.files?.[0] ?? null)} disabled={saving} aria-label="Imagem do banner" className="min-h-11 w-full max-w-full text-sm file:mr-2 file:min-h-11 file:rounded-md file:bg-ink file:px-3 file:text-paper" />
           <p className="mt-1.5 text-xs text-ink-soft">Imagem horizontal (ideal 1920×900), até 5 MB.</p>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           {preview ? <img src={preview} alt="Pré-visualização" className="mt-3 max-h-48 rounded-sm object-cover" /> : null}

@@ -58,19 +58,19 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
 
   const pill = (on: boolean) =>
     cn(
-      "shrink-0 rounded-full border px-5 py-2.5 text-sm transition-colors duration-300 active:scale-[0.98]",
+      "inline-flex min-h-11 items-center shrink-0 rounded-full border px-5 py-2.5 text-sm transition-colors duration-300 active:scale-[0.98]",
       on ? "border-ink bg-ink text-paper" : "border-line hover:border-ink",
     );
 
   return (
-    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-10 sm:px-8 lg:pt-16">
+    <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-5 sm:pt-10 sm:px-8 lg:pt-16">
       <header className="text-center">
         <p className="font-display text-lg italic text-sea">{current ? "Categoria" : "Coleção"}</p>
         <h1 className="mt-1 font-display text-5xl leading-none sm:text-7xl">{current ? current.name : "Catálogo"}</h1>
       </header>
 
-      <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
-        <nav aria-label="Categorias" className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-4 border-y border-line py-4">
+        <nav aria-label="Categorias" className="no-scrollbar min-w-0 -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <Link href={href(base, { categoria: undefined })} className={pill(!categoria)}>Todas</Link>
           {categories.map((c) => (
             <Link key={c.slug} href={href(base, { categoria: c.slug })} aria-current={c.slug === categoria ? "page" : undefined} className={pill(c.slug === categoria)}>
@@ -84,7 +84,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
       <div className="mt-5 flex flex-wrap items-center gap-2 text-sm">
         <span className="mr-2 text-ink-soft">{total} {total === 1 ? "peça" : "peças"}</span>
         {chips.map((c) => (
-          <Link key={c.label} href={c.to} className="group inline-flex items-center gap-1.5 bg-paper-deep py-1.5 pl-3 pr-2 transition-colors hover:bg-line" aria-label={`Remover filtro ${c.label}`}>
+          <Link key={c.label} href={c.to} className="group inline-flex min-h-11 max-w-full items-center gap-1.5 bg-paper-deep py-1.5 pl-3 pr-2 transition-colors hover:bg-line" aria-label={`Remover filtro ${c.label}`}>
             {c.label}
             <X size={14} className="text-ink-soft transition-colors group-hover:text-sea" />
           </Link>
@@ -102,7 +102,7 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
         <ul className="mt-8 grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-y-14">
           {items.map((p, i) => (
             <li key={p.id} className="animate-rise" style={{ animationDelay: `${Math.min(i, 8) * 45}ms` }}>
-              <ProductCard product={p} priority={i < 4} />
+              <ProductCard product={p} priority={i < 2} />
             </li>
           ))}
         </ul>
