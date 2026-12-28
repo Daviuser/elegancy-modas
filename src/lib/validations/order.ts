@@ -1,3 +1,4 @@
+import { orderStatusList } from "@/config/orders";
 import { checkoutSchema } from "@/lib/delivery";
 import { z } from "zod";
 
@@ -15,11 +16,10 @@ export const createOrderSchema = checkoutSchema.extend({
 });
 export type CreateOrderInput = z.output<typeof createOrderSchema>;
 
-export const orderStatusSchema = z.enum([
-  "PENDING",
-  "CONFIRMED",
-  "PREPARING",
-  "READY_FOR_PICKUP",
-  "COMPLETED",
-  "CANCELLED",
-]);
+export const orderStatusSchema = z.enum(orderStatusList);
+
+export const trackingCodeSchema = z.string().max(40, "Código muito longo.")
+  .transform(value => value.replace(/\s/g, "").toUpperCase())
+  .refine(value => !value || /^[A-Z]{2}[0-9]{9}[A-Z]{2}$/.test(value),
+    "Use duas letras, nove números e duas letras, ou deixe em branco.")
+  .optional();

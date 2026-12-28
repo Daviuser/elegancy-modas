@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { orderStatusLabels } from "@/config/orders";
 import { cookies } from "next/headers";
 import { freightNotice } from "@/lib/delivery";
 import { notFound } from "next/navigation";
@@ -33,7 +34,8 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
   if (!order) notFound();
 
   const number = normalizeWhatsAppNumber(settings.whatsappNumber);
-  const url = number
+  const pending = order.status === "PENDING";
+  const url = pending && number
     ? buildWhatsAppUrl(
         number,
         buildOrderMessage({
@@ -49,23 +51,26 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
 
   return (
     <div className="mx-auto max-w-3xl px-4 pb-8 pt-5 sm:pt-10 sm:px-8 lg:pt-16">
-      <CheckoutSteps current={3} />
+      {pending && <CheckoutSteps current={3} />}
 
       <div className="text-center">
-        <svg viewBox="0 0 52 52" className="mx-auto h-16 w-16 text-sea" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        {order.status !== "CANCELLED" && <svg viewBox="0 0 52 52" className="mx-auto h-16 w-16 text-sea" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <circle cx="26" cy="26" r="24" pathLength={1} strokeDasharray={1} className="animate-draw" />
           <path d="M15 27l8 8 15-17" pathLength={1} strokeDasharray={1} className="animate-draw" style={{ animationDelay: "0.5s" }} />
-        </svg>
+        </svg>}
 
-        <p className="animate-rise mt-6 font-display text-lg italic text-sea" style={{ animationDelay: "0.4s" }}>Pedido registrado</p>
+        <p className="animate-rise mt-6 font-display text-lg italic text-sea" style={{ animationDelay: "0.4s" }}>{orderStatusLabels[order.status]}</p>
         <h1 className="animate-rise font-display text-6xl leading-none sm:text-8xl" style={{ animationDelay: "0.5s" }}>
           {formatOrderNumber(order.number)}
         </h1>
-        <p className="animate-rise mx-auto mt-6 max-w-md text-ink-soft" style={{ animationDelay: "0.6s" }}>
+        {pending && <p className="animate-rise mx-auto mt-6 max-w-md text-ink-soft" style={{ animationDelay: "0.6s" }}>
           Obrigada, {order.customerName}! Seu pedido está salvo. Falta só enviá-lo à loja pelo WhatsApp.
-        </p>
+        </p>}
 
-        {url ? (
+        {order.status === "SHIPPED" && order.trackingCode && (
+          <p className="mt-5">Rastreamento dos Correios: <strong>{order.trackingCode}</strong></p>
+        )}
+        {pending && (url ? (
           <>
             <OpenWhatsAppAuto url={url} enabled={one(sp.novo) === "1"} />
             <a href={url} target="_blank" rel="noopener noreferrer" className={buttonClass("primary", "group mt-6 min-h-14 h-auto py-3 px-4 text-[15px]")}>
@@ -76,7 +81,7 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
           </>
         ) : (
           <p className="mt-8 text-sea">O WhatsApp da loja não está configurado. Entre em contato informando o número do pedido.</p>
-        )}
+        ))}
       </div>
 
       <section className="mt-8 bg-paper-deep p-4 sm:p-8">
@@ -96,17 +101,17 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
           <span>Subtotal</span>
           <span className="font-display text-4xl">{formatBRL(order.total)}</span>
         </div>
-        <p className="mt-3 text-sm text-ink-soft">{freightNotice}</p>
+        {pending && <p className="mt-3 text-sm text-ink-soft">{freightNotice}</p>}
       </section>
 
-      <ol className="mt-12 grid gap-6 sm:grid-cols-3">
+      {pending && <ol className="mt-12 grid gap-6 sm:grid-cols-3">
         {next.map((text, i) => (
           <li key={text} className="flex gap-3 sm:block">
             <span className="font-display text-4xl italic leading-none text-sea">{i + 1}</span>
             <p className="text-sm text-ink-soft sm:mt-2">{text}</p>
           </li>
         ))}
-      </ol>
+      </ol>}
 
       <p className="mt-14 text-center">
         <Link href="/catalogo" className="link-underline pb-0.5 text-sm">Continuar comprando</Link>

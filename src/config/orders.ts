@@ -1,30 +1,24 @@
+export const orderStages = ["PENDING", "CONFIRMED", "SHIPPED"] as const;
+export const orderStatusList = [...orderStages, "CANCELLED"] as const;
+export type OrderStatusValue = (typeof orderStatusList)[number];
+
 export const orderStatusLabels = {
   PENDING: "Aguardando confirmação",
   CONFIRMED: "Confirmado",
-  PREPARING: "Em preparação",
-  READY_FOR_PICKUP: "Pronto para retirada",
-  COMPLETED: "Concluído",
+  SHIPPED: "Enviado",
   CANCELLED: "Cancelado",
 } as const;
 
-export type OrderStatusValue = keyof typeof orderStatusLabels;
-export const orderStatusList = Object.keys(orderStatusLabels) as OrderStatusValue[];
-
-export const orderStatusTone: Record<OrderStatusValue, "gold" | "neutral" | "danger" | "muted"> = {
+export const orderStatusTone = {
   PENDING: "neutral",
   CONFIRMED: "gold",
-  PREPARING: "gold",
-  READY_FOR_PICKUP: "gold",
-  COMPLETED: "muted",
+  SHIPPED: "muted",
   CANCELLED: "danger",
-};
+} as const;
 
-/** Transições permitidas. Concluído e Cancelado são finais. */
 export const orderTransitions: Record<OrderStatusValue, OrderStatusValue[]> = {
   PENDING: ["CONFIRMED", "CANCELLED"],
-  CONFIRMED: ["PREPARING", "CANCELLED"],
-  PREPARING: ["READY_FOR_PICKUP", "CANCELLED"],
-  READY_FOR_PICKUP: ["COMPLETED", "CANCELLED"],
-  COMPLETED: [],
+  CONFIRMED: ["SHIPPED", "CANCELLED"],
+  SHIPPED: [],
   CANCELLED: [],
 };

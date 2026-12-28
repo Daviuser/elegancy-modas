@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { OrderStatusActions } from "@/components/admin/OrderStatusActions";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { Badge } from "@/components/ui/Badge";
-import { orderStatusLabels, orderStatusTone } from "@/config/orders";
+import { orderStages, orderStatusLabels, orderStatusTone } from "@/config/orders";
 import { requireAdmin } from "@/lib/auth/dal";
 import { formatOrderNumber } from "@/lib/order-format";
 import { formatBRL, formatDateTime } from "@/lib/utils";
@@ -27,6 +27,19 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
         action={<Badge tone={orderStatusTone[order.status]}>{orderStatusLabels[order.status]}</Badge>}
       />
 
+      {order.status !== "CANCELLED" && (
+        <ol aria-label="Progresso do pedido" className="mb-6 grid grid-cols-3 gap-2 text-center text-xs sm:text-sm">
+          {orderStages.map((stage, index) => {
+            const reached = index <= orderStages.findIndex(s => s === order.status);
+            return (
+              <li key={stage} aria-current={stage === order.status ? "step" : undefined}
+                className={reached ? "border-t-4 border-sea pt-3 font-semibold" : "border-t-4 border-line pt-3 text-mute"}>
+                {orderStatusLabels[stage]}
+              </li>
+            );
+          })}
+        </ol>
+      )}
       <section className="rounded-sm border border-beige-200 bg-white">
         <ul className="divide-y divide-beige-200">
           {order.items.map((i) => (
@@ -62,7 +75,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
         {order.stockRestoredAt ? <p>Estoque devolvido em {formatDateTime(order.stockRestoredAt)}.</p> : null}
       </section>
 
-      {order.delivery && (
+      {order.delivery ? (
         <section className="mt-6 space-y-1 rounded-sm border border-beige-200 bg-white p-5 text-sm sm:px-6">
           <h2 className="mb-3 font-display text-2xl">Contato e entrega</h2>
           <p>WhatsApp: {maskPhone(order.delivery.phone)}</p>
@@ -70,14 +83,25 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
           <address className="mt-3 not-italic">
             {addressLines(order.delivery).map((line, index) => <p key={index}>{line}</p>)}
           </address>
-          <p className="pt-3 text-ink-soft">Frete a combinar no atendimento.</p>
+
         </section>
+      ) : (
+        <p className="mt-6 text-sm text-ink-soft">Este pedido não tem endereço de entrega registrado.</p>
       )}
 
-      <section className="mt-8">
-        <h2 className="mb-4 font-display text-2xl">Atualizar situação</h2>
-        <OrderStatusActions orderId={order.id} status={order.status} />
-      </section>
+      {order.status === "SHIPPED" ? (
+        <section className="mt-6 border-t-2 border-champagne bg-white p-5">
+          <h2 className="font-display text-2xl">Pedido enviado</h2>
+          {order.shippedAt && <p className="mt-2 text-sm">{formatDateTime(order.shippedAt)}</p>}
+          <p className="mt-2 text-sm">Rastreamento dos Correios: <strong>{order.trackingCode ?? "Não informado"}</strong></p>
+        </section>
+      ) : order.status === "CANCELLED" ? (
+        <p className="mt-6 text-sm">Pedido cancelado{order.cancelledAt && " em " + formatDateTime(order.cancelledAt)}.</p>
+      ) : (
+        <section className="mt-8">
+          <OrderStatusActions orderId={order.id} status={order.status} />
+        </section>
+      )}
 
       <p className="mt-10 text-sm">
         <Link href="/admin/pedidos" className="text-gold-600 underline underline-offset-4">

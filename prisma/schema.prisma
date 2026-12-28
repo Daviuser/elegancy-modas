@@ -22,9 +22,7 @@ enum ProductStatus {
 enum OrderStatus {
   PENDING
   CONFIRMED
-  PREPARING
-  READY_FOR_PICKUP
-  COMPLETED
+  SHIPPED
   CANCELLED
 }
 
@@ -161,6 +159,8 @@ model Order {
   // Evita pedido duplicado em envios repetidos do mesmo checkout.
   idempotencyKey  String?   @unique
   confirmedAt     DateTime?
+  shippedAt       DateTime?
+  trackingCode    String?
   cancelledAt     DateTime?
   // Marcadores que impedem baixa e devolução de estoque em duplicidade.
   stockDeductedAt DateTime?

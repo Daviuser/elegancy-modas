@@ -6,7 +6,8 @@ import { changeOrderStatusAction } from "@/app/admin/(painel)/pedidos/actions";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { useToast } from "@/components/ui/Toast";
-import { orderStatusLabels, orderTransitions, type OrderStatusValue } from "@/config/orders";
+import { Field } from "@/components/ui/Field";
+import type { OrderStatusValue } from "@/config/orders";
 
 export function OrderStatusActions({ orderId, status }: { orderId: string; status: OrderStatusValue }) {
   const router = useRouter();
@@ -15,64 +16,68 @@ export function OrderStatusActions({ orderId, status }: { orderId: string; statu
   const [confirming, setConfirming] = useState<OrderStatusValue | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const next = orderTransitions[status];
-  if (next.length === 0) return <p className="text-sm text-ink-soft">Este pedido está encerrado e não pode mais ser alterado.</p>;
+  const [trackingCode, setTrackingCode] = useState("");
+  if (status === "SHIPPED" || status === "CANCELLED") return null;
+  const shipping = status === "CONFIRMED";
+  const cancelling = confirming === "CANCELLED";
+  const action = shipping ? "Confirmar envio" : "Confirmar pedido";
 
-  function run(target: OrderStatusValue) {
+  function open(target: OrderStatusValue) {
+    setError(null);
+    setTrackingCode("");
+    setConfirming(target);
+  }
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    if (!confirming || pending) return;
     setError(null);
     start(async () => {
-      const res = await changeOrderStatusAction(orderId, target);
-      setConfirming(null);
+      const res = await changeOrderStatusAction(orderId, confirming, confirming === "SHIPPED" ? trackingCode : undefined);
       if (!res.ok) {
         setError(res.message);
-        return toast.push("Não foi possível atualizar o pedido.", "error");
+        return;
       }
+      setConfirming(null);
       toast.push(res.message ?? "Atualizado.");
       router.refresh();
     });
   }
 
-  const label = (t: OrderStatusValue) =>
-    t === "CONFIRMED" ? "Confirmar pedido e dar baixa no estoque" : t === "CANCELLED" ? "Cancelar pedido" : `Marcar como “${orderStatusLabels[t]}”`;
-
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap gap-3">
-        {next.map((t) => (
-          <Button
-            key={t}
-            type="button"
-            variant={t === "CANCELLED" ? "danger" : "primary"}
-            loading={pending}
-            onClick={() => (t === "CANCELLED" || t === "CONFIRMED" ? setConfirming(t) : run(t))}
-          >
-            {label(t)}
-          </Button>
-        ))}
+    <>
+      <Button className="min-h-12 w-full sm:w-auto" disabled={pending} onClick={() => open(shipping ? "SHIPPED" : "CONFIRMED")}>
+        {action}
+      </Button>
+      <div className="mt-5 border-t border-line pt-2">
+        <button type="button" className="min-h-11 text-sm text-red-800 underline underline-offset-4"
+          disabled={pending} onClick={() => open("CANCELLED")}>Cancelar pedido</button>
       </div>
-      {error ? (
-        <p role="alert" className="rounded-sm border border-red-800/30 bg-red-50 px-4 py-3 text-sm text-red-800">
-          {error}
-        </p>
-      ) : null}
-
-      <Modal open={confirming !== null} onClose={() => setConfirming(null)} title={confirming === "CANCELLED" ? "Cancelar pedido?" : "Confirmar pedido?"}>
-        <p className="text-sm text-ink-soft">
-          {confirming === "CANCELLED"
-            ? status === "PENDING"
-              ? "O pedido será cancelado. Como ainda não foi confirmado, o estoque não será alterado."
-              : "O pedido será cancelado e o estoque descontado na confirmação será devolvido (uma única vez)."
-            : "O sistema verificará produtos, variações e estoque de todos os itens. Se tudo estiver disponível, o estoque será descontado agora. Se algum item faltar, nada será alterado."}
-        </p>
-        <div className="mt-6 flex justify-end gap-3">
-          <Button type="button" variant="outline" onClick={() => setConfirming(null)} disabled={pending}>
-            Voltar
-          </Button>
-          <Button type="button" variant={confirming === "CANCELLED" ? "danger" : "primary"} loading={pending} onClick={() => confirming && run(confirming)}>
-            Confirmar
-          </Button>
-        </div>
+      <Modal open={!!confirming} onClose={() => setConfirming(null)} title={cancelling ? "Cancelar pedido?" : action}>
+        <form onSubmit={submit} className="space-y-5">
+          <p className="text-sm text-ink-soft">
+            {cancelling
+              ? shipping
+                ? "O pedido será cancelado. As peças descontadas na confirmação voltarão ao estoque."
+                : "O pedido será cancelado sem alterar o estoque."
+              : shipping
+                ? "Confirme somente após a postagem. O pedido será finalizado sem nova baixa no estoque."
+                : "Vamos conferir a disponibilidade das peças e descontar as quantidades do estoque."}
+          </p>
+          {confirming === "SHIPPED" && (
+            <Field label="Rastreamento dos Correios (opcional)" value={trackingCode}
+              onChange={e => setTrackingCode(e.target.value)} placeholder="Ex.: AB123456789BR"
+              maxLength={40} autoCapitalize="characters" autoComplete="off" disabled={pending} />
+          )}
+          {error && <p role="alert" className="text-sm text-red-800">{error}</p>}
+          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+            <Button type="button" variant="outline" onClick={() => setConfirming(null)} disabled={pending}>Voltar</Button>
+            <Button type="submit" variant={cancelling ? "danger" : "primary"} loading={pending}>
+              {cancelling ? "Sim, cancelar pedido" : action}
+            </Button>
+          </div>
+        </form>
       </Modal>
-    </div>
+    </>
   );
 }

@@ -119,7 +119,7 @@ Vitrine pública, carrinho, checkout, pedidos pelo WhatsApp e gerenciamento de p
 npm install
 npm run db:deploy      # aplica 20261202000000_etapa3_pedidos_e_whatsapp
 ```
-A migration é não destrutiva: recria o enum `OrderStatus` mapeando valores antigos (`CANCELED→CANCELLED`, `PAID→CONFIRMED`, `SHIPPED→READY_FOR_PICKUP`, `DELIVERED→COMPLETED`), torna `Order.customerPhone` opcional, adiciona `publicToken`, `idempotencyKey`, `confirmedAt`, `cancelledAt`, `stockDeductedAt`, `stockRestoredAt` e cria índices únicos (inclusive `StockMovement(orderId, variantId, type)`, barreira contra movimentação duplicada). Nenhum produto, categoria, imagem ou movimentação é alterado.
+A migração da etapa 3 preserva pedidos e adiciona os controles de idempotência e estoque.
 
 ### Configuração necessária ANTES de abrir a loja
 1. **Admin → Configurações:** informe o **WhatsApp comercial** (DDD + número). É a única fonte do número; sem ele o checkout recusa pedidos. Preencha também e-mail, Instagram, endereço e “Sobre” (aparecem no rodapé).
@@ -133,7 +133,7 @@ A migration é não destrutiva: recria o enum `OrderStatus` mapeando valores ant
 | `/` | banner, categorias, novidades, destaques |
 | `/catalogo` | busca, categoria, faixa de preço, ordenação, paginação |
 | `/produto/[slug]` | galeria, cor/tamanho reais, estoque por variação |
-| `/carrinho` · `/checkout` | carrinho persistente (localStorage) e finalização só com o nome |
+| `/carrinho` · `/checkout` | carrinho persistente (localStorage) e finalização com contato e endereço de entrega |
 | `/pedido/[token]` | confirmação com botão para reabrir o WhatsApp |
 | `/sitemap.xml` · `/robots.txt` | SEO |
 
@@ -144,7 +144,8 @@ Admin: `/admin/pedidos` (filtros por nº, cliente, período e situação), `/adm
 - Criar pedido **não mexe no estoque**. O pedido guarda nome, SKU, tamanho, cor, preço unitário e imagem do momento da compra.
 - Envio repetido não duplica: o checkout usa uma chave de idempotência (`Order.idempotencyKey`, única).
 - Abrir o WhatsApp usa o link oficial `https://wa.me/<número>?text=…`. **Não é possível anexar imagens** por esse link e isso não é simulado. Se o WhatsApp não abrir, o pedido já está salvo e a página `/pedido/[token]` tem o botão para tentar de novo.
-- Situações: Aguardando confirmação → Confirmado → Em preparação → Pronto para retirada → Concluído; Cancelado a partir de qualquer situação aberta.
+- Aguardando confirmação → Confirmado → Enviado. É possível cancelar antes do envio.
+- Ao publicar, aplique a migração `20261228010000_envio_pedidos` junto com a nova versão do painel. Ela converte estados intermediários em confirmados e pedidos concluídos em enviados, sem criar datas históricas ou movimentações. O código dos Correios é opcional e o envio encerra o pedido.
 - **Confirmar** (uma transação): revalida produto ativo, variação existente/ativa e estoque de TODOS os itens; se qualquer item falhar, nada é descontado e o erro é mostrado; se passar, desconta, registra movimentações `SALE` e marca `stockDeductedAt`.
 - **Cancelar antes de confirmar:** sem movimentação. **Cancelar pedido confirmado:** devolve o estoque com movimentações `CANCELLATION`, uma única vez (`stockRestoredAt`).
 - Anti-duplicidade: troca de status por atualização condicional (duas confirmações simultâneas → só uma vence), marcadores no pedido e índice único `(pedido, variação, tipo)`.

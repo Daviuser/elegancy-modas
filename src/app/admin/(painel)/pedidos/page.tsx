@@ -5,7 +5,7 @@ import { Badge } from "@/components/ui/Badge";
 import { buttonClass } from "@/components/ui/Button";
 import { Field, SelectField } from "@/components/ui/Field";
 import { Pagination } from "@/components/ui/Pagination";
-import { orderStatusLabels, orderStatusList, orderStatusTone, type OrderStatusValue } from "@/config/orders";
+import { orderStatusLabels, orderStatusList, orderStatusTone } from "@/config/orders";
 import { requireAdmin } from "@/lib/auth/dal";
 import { formatOrderNumber } from "@/lib/order-format";
 import { one, pageParam, type SearchParams } from "@/lib/search-params";
@@ -19,7 +19,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
   const sp = await searchParams;
   const q = one(sp.q);
   const rawStatus = one(sp.status);
-  const status = orderStatusList.includes(rawStatus as OrderStatusValue) ? (rawStatus as OrderStatusValue) : undefined;
+  const status = orderStatusList.find(value => value === rawStatus);
   const from = one(sp.de);
   const to = one(sp.ate);
   const page = pageParam(sp.page);
@@ -30,8 +30,8 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
     <>
       <PageHeader title="Pedidos" description="Pedidos recebidos pela loja. O estoque só é descontado na confirmação." />
 
-      <form method="get" className="mb-6 grid gap-3 rounded-sm border border-beige-200 bg-white p-4 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto] lg:items-end">
-        <Field label="Nº do pedido ou cliente" name="q" defaultValue={q} placeholder="EM-00012 ou nome" />
+      <form method="get" className="mb-6 grid gap-3 rounded-sm border border-beige-200 bg-white p-4 sm:grid-cols-2 xl:grid-cols-[1.5fr_1.5fr_1fr_1fr_auto] xl:items-end">
+        <Field label="Pedido, cliente ou rastreio" name="q" defaultValue={q} placeholder="Nº, nome ou código" />
         <SelectField label="Situação" name="status" defaultValue={status ?? ""}>
           <option value="">Todas</option>
           {orderStatusList.map((s) => (

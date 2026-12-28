@@ -94,6 +94,7 @@ export async function getOrderByToken(token: string, checkoutKey?: string) {
     where: { publicToken: token },
     select: {
       customerPhone: true, customerNote: true, idempotencyKey: true,
+      shippedAt: true, trackingCode: true,
       number: true,
       customerName: true,
       status: true,
@@ -109,6 +110,8 @@ export async function getOrderByToken(token: string, checkoutKey?: string) {
   return {
     number: o.number,
     customerName: o.customerName,
+    shippedAt: o.shippedAt,
+    trackingCode: o.trackingCode,
     delivery: checkoutKey && checkoutKey === o.idempotencyKey ? readDelivery(o) : undefined,
     status: o.status,
     total: o.total.toNumber(),
@@ -145,6 +148,7 @@ export async function listOrders(f: { q?: string; status?: OrderStatus; from?: s
     const m = f.q.match(/^(?:EM-?)?(\d{1,9})$/i);
     where.OR = [
       { customerName: { contains: f.q, mode: "insensitive" } },
+      { trackingCode: { equals: f.q.replace(/\s/g, "").toUpperCase() } },
       ...(m ? [{ number: parseInt(m[1], 10) }] : []),
     ];
   }
@@ -195,6 +199,8 @@ export async function getOrderDetail(id: string) {
     createdAt: o.createdAt,
     delivery: readDelivery(o),
     confirmedAt: o.confirmedAt,
+    shippedAt: o.shippedAt,
+    trackingCode: o.trackingCode,
     cancelledAt: o.cancelledAt,
     stockDeductedAt: o.stockDeductedAt,
     stockRestoredAt: o.stockRestoredAt,
@@ -312,7 +318,8 @@ async function restoreStock(tx: Prisma.TransactionClient, order: OrderWithItems,
  * - Cancelar pedido confirmado: devolve o estoque uma única vez.
  * A "reivindicação" condicional do status + marcadores + índice único impedem duplicidade.
  */
-export async function changeOrderStatus(orderId: string, target: OrderStatus, adminId: string) {
+export async function changeOrderStatus(orderId: string, target: OrderStatus, adminId: string, trackingCode?: string) {
+  if (trackingCode && target !== "SHIPPED") throw new AppError("Informe o rastreamento apenas ao enviar.");
   return db.$transaction(async (tx) => {
     const order = await tx.order.findUnique({ where: { id: orderId }, include: { items: true } });
     if (!order) throw new AppError("Pedido não encontrado.");
@@ -324,11 +331,15 @@ export async function changeOrderStatus(orderId: string, target: OrderStatus, ad
     }
 
     const now = new Date();
+    if (target === "CONFIRMED" && (order.stockDeductedAt || order.stockRestoredAt)) {
+      throw new AppError("Já existe movimentação de estoque para este pedido. Confira o histórico.");
+    }
     const claimed = await tx.order.updateMany({
       where: { id: orderId, status: order.status },
       data: {
         status: target,
         ...(target === "CONFIRMED" ? { confirmedAt: now } : {}),
+        ...(target === "SHIPPED" ? { shippedAt: now, trackingCode: trackingCode || null } : {}),
         ...(target === "CANCELLED" ? { cancelledAt: now } : {}),
       },
     });
