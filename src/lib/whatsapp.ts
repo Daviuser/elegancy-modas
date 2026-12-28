@@ -1,3 +1,4 @@
+import { addressLines, maskPhone, freightNotice, type Delivery } from "@/lib/delivery";
 import { formatBRL } from "@/lib/utils";
 import { formatOrderNumber } from "@/lib/order-format";
 
@@ -18,6 +19,7 @@ export type OrderMessageData = {
   number: number;
   customerName: string;
   storeName: string;
+  delivery?: Delivery;
   total: number;
   items: { productName: string; size: string; colorName: string; quantity: number; unitPrice: number; lineTotal: number }[];
 };
@@ -35,9 +37,15 @@ export function buildOrderMessage(o: OrderMessageData) {
     `*Pedido ${formatOrderNumber(o.number)}*`,
     `Cliente: ${o.customerName}`,
     "",
+    ...(o.delivery ? [
+      "WhatsApp: " + maskPhone(o.delivery.phone),
+      ...(o.delivery.email ? ["E-mail: " + o.delivery.email] : []),
+      "", "*Entrega*", ...addressLines(o.delivery), "",
+    ] : []),
     "*Itens*",
     lines.join("\n\n"),
     "",
-    `*Total: ${money(o.total)}*`,
+    `*Subtotal: ${money(o.total)}*`,
+    freightNotice,
   ].join("\n");
 }

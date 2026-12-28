@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { addressLines, maskPhone } from "@/lib/delivery";
 import { notFound } from "next/navigation";
 import { OrderStatusActions } from "@/components/admin/OrderStatusActions";
 import { PageHeader } from "@/components/admin/PageHeader";
@@ -50,7 +51,7 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
           ))}
         </ul>
         <div className="flex justify-between border-t border-beige-200 p-4 font-display text-2xl sm:px-6">
-          <span>Total</span>
+          <span>{order.delivery ? "Subtotal" : "Total"}</span>
           <span>{formatBRL(order.total)}</span>
         </div>
       </section>
@@ -60,6 +61,18 @@ export default async function OrderDetailPage({ params }: { params: Promise<{ id
         {order.stockDeductedAt ? <p>Estoque descontado em {formatDateTime(order.stockDeductedAt)}.</p> : <p>Estoque ainda não descontado.</p>}
         {order.stockRestoredAt ? <p>Estoque devolvido em {formatDateTime(order.stockRestoredAt)}.</p> : null}
       </section>
+
+      {order.delivery && (
+        <section className="mt-6 space-y-1 rounded-sm border border-beige-200 bg-white p-5 text-sm sm:px-6">
+          <h2 className="mb-3 font-display text-2xl">Contato e entrega</h2>
+          <p>WhatsApp: {maskPhone(order.delivery.phone)}</p>
+          {order.delivery.email && <p>E-mail: {order.delivery.email}</p>}
+          <address className="mt-3 not-italic">
+            {addressLines(order.delivery).map((line, index) => <p key={index}>{line}</p>)}
+          </address>
+          <p className="pt-3 text-ink-soft">Frete a combinar no atendimento.</p>
+        </section>
+      )}
 
       <section className="mt-8">
         <h2 className="mb-4 font-display text-2xl">Atualizar situação</h2>

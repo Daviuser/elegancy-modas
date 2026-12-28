@@ -120,15 +120,15 @@ export function CartView() {
           <div className="flex justify-between"><dt className="text-ink-soft">{count} {count === 1 ? "item" : "itens"}</dt><dd>{formatBRL(total)}</dd></div>
         </dl>
         <div className="cart-total mt-4 flex flex-wrap items-baseline justify-between border-t border-ink/15 pt-5">
-          <span>Total</span>
+          <span>Subtotal</span>
           <span key={total} className="animate-fade font-display text-4xl">{formatBRL(total)}</span>
         </div>
-        <p className="mt-3 text-xs leading-relaxed text-ink-soft">Preços e disponibilidade são conferidos novamente ao finalizar o pedido.</p>
+        <p className="mt-3 text-xs leading-relaxed text-ink-soft">O frete será calculado pela loja durante o atendimento.</p>
 
         {hasIssues ? <p className="mt-4 text-sm text-sea" role="alert">Ajuste ou remova os itens indisponíveis para continuar.</p> : null}
 
         <div className="cart-dock">
-          <div className="lg:hidden"><span className="block text-xs">Total</span><strong>{formatBRL(total)}</strong></div>
+          <div className="lg:hidden"><span className="block text-xs">Subtotal</span><strong>{formatBRL(total)}</strong></div>
         <Link
           href="/checkout"
           aria-disabled={hasIssues}

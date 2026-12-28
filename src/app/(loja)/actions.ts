@@ -1,5 +1,6 @@
 "use server";
 
+import { cookies } from "next/headers";
 import { AppError } from "@/lib/errors";
 import { cartItemsSchema, createOrderSchema } from "@/lib/validations/order";
 import { resolveCartLines } from "@/services/cart.service";
@@ -26,10 +27,15 @@ export async function createOrderAction(input: unknown): Promise<ActionResult<{ 
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0]?.message ?? "Dados inválidos." };
   try {
     const order = await createOrder(parsed.data);
+    // Só o navegador que fez o pedido recebe o endereço na mensagem de reenvio.
+    (await cookies()).set("solare-checkout", parsed.data.idempotencyKey, {
+      httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production",
+      path: "/pedido/" + order.publicToken, maxAge: 60 * 60 * 24,
+    });
     return { ok: true, data: { token: order.publicToken } };
   } catch (error) {
     if (error instanceof AppError) return { ok: false, message: error.message };
-    console.error("[createOrder]", error);
+    console.error("[createOrder] Falha ao registrar o pedido.");
     return { ok: false, message: "Não foi possível registrar o pedido. Tente novamente." };
   }
 }

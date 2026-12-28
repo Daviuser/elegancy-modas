@@ -1,6 +1,7 @@
 import "server-only";
 import { Prisma, type OrderStatus } from "@prisma/client";
 import { orderStatusLabels, orderTransitions } from "@/config/orders";
+import { deliveryNote, readDelivery } from "@/lib/delivery";
 import { db } from "@/lib/db";
 import { AppError } from "@/lib/errors";
 import { formatOrderNumber } from "@/lib/order-format";
@@ -47,11 +48,14 @@ export async function createOrder(input: CreateOrderInput) {
 
   const cents = lines.map((l) => Math.round(l.unitPrice * 100) * l.quantity);
   const totalCents = cents.reduce((a, b) => a + b, 0);
+  if (input.subtotalCents !== totalCents) throw new AppError("Os preços mudaram. Volte à sacola e confira o subtotal atualizado.");
 
   try {
     return await db.order.create({
       data: {
         customerName: input.customerName,
+        customerPhone: input.phone,
+        customerNote: deliveryNote(input),
         idempotencyKey: input.idempotencyKey,
         subtotal: totalCents / 100,
         discount: 0,
@@ -85,10 +89,11 @@ export async function createOrder(input: CreateOrderInput) {
   }
 }
 
-export async function getOrderByToken(token: string) {
+export async function getOrderByToken(token: string, checkoutKey?: string) {
   const o = await db.order.findUnique({
     where: { publicToken: token },
     select: {
+      customerPhone: true, customerNote: true, idempotencyKey: true,
       number: true,
       customerName: true,
       status: true,
@@ -104,6 +109,7 @@ export async function getOrderByToken(token: string) {
   return {
     number: o.number,
     customerName: o.customerName,
+    delivery: checkoutKey && checkoutKey === o.idempotencyKey ? readDelivery(o) : undefined,
     status: o.status,
     total: o.total.toNumber(),
     createdAt: o.createdAt,
@@ -187,6 +193,7 @@ export async function getOrderDetail(id: string) {
     status: o.status,
     total: o.total.toNumber(),
     createdAt: o.createdAt,
+    delivery: readDelivery(o),
     confirmedAt: o.confirmedAt,
     cancelledAt: o.cancelledAt,
     stockDeductedAt: o.stockDeductedAt,

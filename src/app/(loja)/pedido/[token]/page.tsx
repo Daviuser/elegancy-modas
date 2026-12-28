@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { cookies } from "next/headers";
+import { freightNotice } from "@/lib/delivery";
 import { notFound } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { CheckoutSteps } from "@/components/store/CheckoutSteps";
@@ -27,7 +29,7 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
   const sp = await searchParams;
   if (!/^[A-Za-z0-9-]{20,64}$/.test(token)) notFound();
 
-  const [order, settings] = await Promise.all([getOrderByToken(token), getStoreSettings()]);
+  const [order, settings] = await Promise.all([getOrderByToken(token, (await cookies()).get("solare-checkout")?.value), getStoreSettings()]);
   if (!order) notFound();
 
   const number = normalizeWhatsAppNumber(settings.whatsappNumber);
@@ -38,6 +40,7 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
           number: order.number,
           customerName: order.customerName,
           storeName: settings.storeName,
+          delivery: order.delivery,
           total: order.total,
           items: order.items,
         }),
@@ -90,9 +93,10 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
           ))}
         </ul>
         <div className="mt-2 flex items-baseline justify-between border-t border-ink/15 pt-5">
-          <span>Total</span>
+          <span>Subtotal</span>
           <span className="font-display text-4xl">{formatBRL(order.total)}</span>
         </div>
+        <p className="mt-3 text-sm text-ink-soft">{freightNotice}</p>
       </section>
 
       <ol className="mt-12 grid gap-6 sm:grid-cols-3">

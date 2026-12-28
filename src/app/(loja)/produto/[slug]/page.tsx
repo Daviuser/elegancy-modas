@@ -88,7 +88,7 @@ export default async function ProductPage({ params }: Props) {
               </Accordion>
             ) : null}
             <Accordion title="Como comprar">
-              <p>Monte a sua sacola, informe apenas o seu nome e envie o pedido pelo WhatsApp. A loja confirma a disponibilidade e combina os próximos passos com você.</p>
+              <p>Monte a sua sacola, informe seu contato e endereço de entrega e envie o pedido pelo WhatsApp. A loja confirma a disponibilidade e calcula o frete durante o atendimento.</p>
             </Accordion>
           </div>
         </div>

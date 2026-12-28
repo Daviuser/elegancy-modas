@@ -1,7 +1,7 @@
 import { MessageCircle, ShoppingBag, UserRound } from "lucide-react";
 
 const items = [
-  { icon: UserRound, title: "Compra sem cadastro", text: "Basta informar o seu nome." },
+  { icon: UserRound, title: "Compra sem cadastro", text: "Informe seu contato e endereço." },
   { icon: ShoppingBag, title: "Monte sua sacola", text: "Escolha tamanho e cor com disponibilidade real." },
   { icon: MessageCircle, title: "Finalize pelo WhatsApp", text: "Atendimento direto com a loja." },
 ];

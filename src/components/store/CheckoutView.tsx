@@ -1,10 +1,12 @@
 "use client";
 
+import { DeliveryFields, type FieldErrors } from "./DeliveryFields";
+import { checkoutSchema, addressLines, freightNotice, maskPhone, type CheckoutData } from "@/lib/delivery";
 import { Emblem } from "@/components/brand/Emblem";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ArrowLeft, MessageCircle } from "lucide-react";
 import { createOrderAction } from "@/app/(loja)/actions";
 import { useCart } from "@/components/store/CartProvider";
@@ -27,17 +29,15 @@ function getIdempotencyKey() {
   }
 }
 
-const howItWorks = [
-  "Você informa o seu nome e registramos o pedido.",
-  "O WhatsApp da loja abre com todos os detalhes prontos.",
-  "A loja confirma a disponibilidade e combina os próximos passos.",
-];
-
 export function CheckoutView() {
   const router = useRouter();
   const cart = useCart();
   const { lines, error, total, hasIssues, loading } = useCartLines();
-  const [name, setName] = useState("");
+  const [errors, setErrors] = useState<FieldErrors>({});
+  const [review, setReview] = useState<CheckoutData | null>(null);
+  const form = useRef<HTMLFormElement>(null);
+  const summary = useRef<HTMLHeadingElement>(null);
+  const pendingKey = useRef<string | null>(null);
   const [sending, setSending] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const [errorKey, setErrorKey] = useState(0);
@@ -62,15 +62,39 @@ export function CheckoutView() {
     );
   }
 
-  const nameOk = name.trim().length >= 2;
+  function edit() {
+    setReview(null);
+    setProblem(null);
+    requestAnimationFrame(() => form.current?.querySelector("input")?.focus());
+  }
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
-    if (sending) return;
+    if (sending || hasIssues || !form.current) return;
+    if (!review) {
+      const parsed = checkoutSchema.safeParse(Object.fromEntries(new FormData(form.current)));
+      if (!parsed.success) {
+        const messages: FieldErrors = {};
+        for (const issue of parsed.error.issues) messages[issue.path[0] as keyof CheckoutData] ??= issue.message;
+        setErrors(messages);
+        requestAnimationFrame(() => form.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+        return;
+      }
+      setErrors({});
+      setReview(parsed.data);
+      requestAnimationFrame(() => {
+        summary.current?.focus({ preventScroll: true });
+        summary.current?.scrollIntoView({ block: "start" });
+      });
+      return;
+    }
     setProblem(null);
     setSending(true);
     try {
-      const res = await createOrderAction({ customerName: name, items: cart.items, idempotencyKey: getIdempotencyKey() });
+      pendingKey.current ??= getIdempotencyKey();
+      const res = await createOrderAction({
+        ...review, items: cart.items, idempotencyKey: pendingKey.current, subtotalCents: Math.round(total * 100),
+      });
       if (!res.ok || !res.data) {
         setProblem(res.ok ? "Não foi possível registrar o pedido." : res.message);
         setErrorKey((k) => k + 1);
@@ -92,42 +116,33 @@ export function CheckoutView() {
   }
 
   return (
-    <form onSubmit={submit} className="grid grid-cols-1 gap-5 lg:grid-cols-[1fr_28rem] lg:gap-20">
-      <div className="space-y-4 lg:space-y-10">
-        <section>
-          <h2 className="font-display text-3xl">Como podemos te chamar?</h2>
-          <div className="mt-3 max-w-lg">
-            <label htmlFor="customer-name" className="text-sm text-ink-soft">Seu nome</label>
-            <input
-              id="customer-name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              minLength={2}
-              maxLength={80}
-              autoComplete="name"
-              disabled={sending}
-              placeholder="Nome e sobrenome"
-              className="h-14 w-full border-b border-line bg-transparent font-display text-2xl placeholder:text-mute/60 focus:border-ink focus:outline-none disabled:opacity-60"
-            />
-            <p className="mt-3 text-sm text-ink-soft">Sem cadastro, sem senha. Só o nome.</p>
-          </div>
-        </section>
-
-        <details className="border-y border-line">
-          <summary className="flex min-h-12 items-center justify-between font-medium">Como funciona o pedido?<span aria-hidden>＋</span></summary>
-          <ol className="mt-3 max-w-lg space-y-3 pb-4">
-            {howItWorks.map((text, i) => (
-              <li key={text} className="flex gap-4">
-                <span className="font-display text-3xl italic leading-none text-sea">{i + 1}</span>
-                <p className="pt-1 text-ink-soft">{text}</p>
-              </li>
-            ))}
-          </ol>
-        </details>
-
-        <Link href="/carrinho" className="link-underline inline-flex min-h-11 w-fit items-center gap-2 pb-0.5 text-sm">
-          <ArrowLeft size={15} strokeWidth={1.4} /> Voltar para a sacola
+    <form ref={form} noValidate onSubmit={submit} className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_26rem] lg:gap-14">
+      <div className="min-w-0">
+        <div hidden={!!review}>
+          <DeliveryFields errors={errors} onEdit={key => setErrors(prev => prev[key] ? { ...prev, [key]: undefined } : prev)} />
+          <p className="mt-5 text-sm leading-relaxed text-ink-soft">
+            Usamos seus dados para organizar a entrega e preparar a mensagem do pedido no WhatsApp.
+          </p>
+        </div>
+        {review && (
+          <section className="rounded-lg border border-line bg-white/60 p-5 sm:p-7">
+            <h2 ref={summary} tabIndex={-1} className="font-display text-3xl focus:outline-none">Confira seus dados</h2>
+            <div className="mt-4 space-y-1 text-sm">
+              <p className="font-semibold">{review.customerName}</p>
+              <p>{maskPhone(review.phone)}</p>
+              {review.email && <p>{review.email}</p>}
+            </div>
+            <h3 className="mt-5 border-t border-line pt-5 font-display text-2xl">Entrega</h3>
+            <address className="mt-2 space-y-1 text-sm not-italic">
+              {addressLines(review).map((line, index) => <p key={index}>{line}</p>)}
+            </address>
+            <button type="button" disabled={sending} onClick={edit} className="mt-3 min-h-11 text-sm font-semibold underline underline-offset-4">
+              Editar dados
+            </button>
+          </section>
+        )}
+        <Link href="/carrinho" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm">
+          <ArrowLeft size={15} strokeWidth={1.5} /> Voltar para a sacola
         </Link>
       </div>
 
@@ -151,9 +166,11 @@ export function CheckoutView() {
         </ul>
 
         <div className="mt-2 flex flex-wrap items-baseline justify-between border-t border-ink/15 pt-5">
-          <span>Total</span>
+          <span>Subtotal</span>
           <span className="font-display text-4xl">{formatBRL(total)}</span>
         </div>
+
+        <p className="mt-3 text-sm leading-relaxed text-ink-soft">{freightNotice}</p>
 
         {hasIssues ? (
           <p className="mt-4 text-sm text-sea" role="alert">
@@ -168,7 +185,7 @@ export function CheckoutView() {
 
         <button
           type="submit"
-          disabled={sending || hasIssues || !nameOk}
+          disabled={sending || hasIssues}
           aria-busy={sending}
           className={cn(
             "mt-5 inline-flex min-h-14 py-3 rounded-lg w-full items-center justify-center gap-3 px-4 text-[15px] font-semibold text-paper",
@@ -181,14 +198,14 @@ export function CheckoutView() {
               <span className="h-4 w-4 animate-spin rounded-full border-2 border-paper border-r-transparent" aria-hidden />
               REGISTRANDO PEDIDO…
             </>
-          ) : (
+          ) : review ? (
             <>
               <MessageCircle size={18} strokeWidth={1.5} />
-              Finalizar pelo WhatsApp
+              Confirmar e abrir WhatsApp
             </>
-          )}
+          ) : "Revisar pedido"}
         </button>
-        {!nameOk && !sending ? <p className="mt-3 text-center text-xs text-ink-soft">Informe o seu nome para continuar.</p> : null}
+        {review && <p className="mt-3 text-center text-xs text-ink-soft">No WhatsApp, toque em enviar para falar com a loja.</p>}
       </aside>
     </form>
   );
