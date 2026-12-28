@@ -37,7 +37,7 @@ export function SettingsForm({ settings }: { settings: StoreSettingsData }) {
         <p className="mt-1.5 text-xs text-ink-soft">Com DDD. Sem DDI, assume-se Brasil (+55).</p>
       </div>
       <Field label="E-mail" type="email" value={v.email} onChange={set("email")} maxLength={120} />
-      <Field label="Instagram" value={v.instagram} onChange={set("instagram")} placeholder="@elegancymodas" maxLength={60} />
+      <Field label="Instagram" value={v.instagram} onChange={set("instagram")} placeholder="@solarebeachfashion" maxLength={60} />
       <Field label="Endereço" value={v.address} onChange={set("address")} maxLength={200} />
       <TextareaField label="Sobre a loja" rows={4} value={v.about} onChange={set("about")} maxLength={1000} />
       <Button type="submit" loading={pending}>

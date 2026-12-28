@@ -1,5 +1,6 @@
 "use client";
 
+import { Emblem } from "@/components/brand/Emblem";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -33,7 +34,7 @@ export function CartView() {
         <span className="sr-only">Carregando sua sacola…</span>
         <div className="space-y-6">
           {[0, 1].map((i) => (
-            <div key={i} className="grid grid-cols-[96px_1fr] gap-5">
+            <div key={i} className="grid grid-cols-[84px_minmax(0,1fr)] gap-5">
               <div className="aspect-[3/4] animate-pulse bg-paper-deep" />
               <div className="space-y-3 pt-2">
                 <div className="h-5 w-2/3 animate-pulse bg-paper-deep" />
@@ -46,11 +47,12 @@ export function CartView() {
       </div>
     );
   }
-  if (error) return <p className="py-20 text-center text-wine" role="alert">{error}</p>;
+  if (error) return <p className="py-20 text-center text-sea" role="alert">{error}</p>;
 
   if (!lines || lines.length === 0) {
     return (
       <div className="animate-rise py-20 text-center">
+        <Emblem size={90} className="mx-auto mb-5" />
         <p className="font-display text-5xl">Sua sacola está vazia</p>
         <p className="mx-auto mt-3 max-w-sm text-ink-soft">Explore o catálogo e escolha as peças que combinam com você.</p>
         <Link href="/catalogo" className={buttonClass("primary", "mt-8 h-14 px-10")}>Explorar o catálogo</Link>
@@ -72,7 +74,7 @@ export function CartView() {
             )}
           >
             <div className="min-h-0 overflow-hidden">
-              <div className="grid grid-cols-[96px_1fr] gap-4 py-6 sm:grid-cols-[128px_1fr] sm:gap-6">
+              <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-4 py-6 sm:grid-cols-[128px_1fr] sm:gap-6">
                 <Link href={`/produto/${l.slug}`} className="relative block aspect-[3/4] overflow-hidden bg-paper-deep">
                   {l.imageUrl ? <Image src={l.imageUrl} alt={l.name} fill sizes="128px" className="object-cover" /> : null}
                 </Link>
@@ -80,23 +82,23 @@ export function CartView() {
                 <div className="flex min-w-0 flex-col">
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <Link href={`/produto/${l.slug}`} className="font-display text-xl leading-tight transition-colors hover:text-wine sm:text-2xl">{l.name}</Link>
+                      <Link href={`/produto/${l.slug}`} className="font-display text-xl leading-tight transition-colors hover:text-sea sm:text-2xl">{l.name}</Link>
                       <p className="mt-1 text-sm text-ink-soft">{l.colorName} · Tamanho {l.size}</p>
                     </div>
-                    <button type="button" onClick={() => removeLine(l.variantId)} aria-label={`Remover ${l.name} da sacola`} className="-mr-2 -mt-1 grid h-11 w-11 shrink-0 place-items-center text-mute transition-colors hover:text-wine">
+                    <button type="button" onClick={() => removeLine(l.variantId)} aria-label={`Remover ${l.name} da sacola`} className="-mr-2 -mt-1 grid h-11 w-11 shrink-0 place-items-center text-mute transition-colors hover:text-sea">
                       <X size={18} strokeWidth={1.4} />
                     </button>
                   </div>
 
-                  {l.issue ? <p className="animate-shake mt-2 text-sm text-wine" role="alert">{l.issue}</p> : null}
+                  {l.issue ? <p className="animate-shake mt-2 text-sm text-sea" role="alert">{l.issue}</p> : null}
 
-                  <div className="mt-auto flex items-end justify-between gap-3 pt-5">
+                  <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-5">
                     <div className="flex items-center border border-line" role="group" aria-label={`Quantidade de ${l.name}`}>
-                      <button type="button" aria-label="Diminuir quantidade" className="grid h-11 w-11 place-items-center transition-colors hover:text-wine active:scale-90" onClick={() => cart.setQuantity(l.variantId, l.quantity - 1)}>
+                      <button type="button" aria-label="Diminuir quantidade" className="grid h-11 w-11 place-items-center transition-colors hover:text-sea active:scale-90" onClick={() => cart.setQuantity(l.variantId, l.quantity - 1)}>
                         <Minus size={15} strokeWidth={1.5} />
                       </button>
                       <span key={l.quantity} className="animate-fade w-7 text-center text-sm">{l.quantity}</span>
-                      <button type="button" aria-label="Aumentar quantidade" className="grid h-11 w-11 place-items-center transition-colors hover:text-wine active:scale-90 disabled:opacity-30" disabled={l.quantity >= l.stock} onClick={() => cart.setQuantity(l.variantId, l.quantity + 1)}>
+                      <button type="button" aria-label="Aumentar quantidade" className="grid h-11 w-11 place-items-center transition-colors hover:text-sea active:scale-90 disabled:opacity-30" disabled={l.quantity >= l.stock} onClick={() => cart.setQuantity(l.variantId, l.quantity + 1)}>
                         <Plus size={15} strokeWidth={1.5} />
                       </button>
                     </div>
@@ -112,7 +114,7 @@ export function CartView() {
         ))}
       </ul>
 
-      <aside className="h-fit bg-paper-deep p-6 sm:p-8 lg:sticky lg:top-28">
+      <aside className="h-fit border-t-4 border-champagne bg-white/70 shadow-sm p-5 sm:p-8 lg:sticky lg:top-28">
         <h2 className="font-display text-3xl">Resumo</h2>
         <dl className="mt-6 space-y-3 text-sm">
           <div className="flex justify-between"><dt className="text-ink-soft">{count} {count === 1 ? "item" : "itens"}</dt><dd>{formatBRL(total)}</dd></div>
@@ -123,7 +125,7 @@ export function CartView() {
         </div>
         <p className="mt-3 text-xs leading-relaxed text-ink-soft">Preços e disponibilidade são conferidos novamente ao finalizar o pedido.</p>
 
-        {hasIssues ? <p className="mt-4 text-sm text-wine" role="alert">Ajuste ou remova os itens indisponíveis para continuar.</p> : null}
+        {hasIssues ? <p className="mt-4 text-sm text-sea" role="alert">Ajuste ou remova os itens indisponíveis para continuar.</p> : null}
 
         <Link
           href="/checkout"

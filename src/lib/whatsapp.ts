@@ -30,7 +30,7 @@ export function buildOrderMessage(o: OrderMessageData) {
       `${i + 1}. ${it.productName}\n   Tamanho: ${it.size} | Cor: ${it.colorName}\n   ${it.quantity} x ${money(it.unitPrice)} = ${money(it.lineTotal)}`,
   );
   return [
-    `Olá, ${o.storeName}! Gostaria de finalizar meu pedido.`,
+    `Olá, ${o.storeName}! Escolhi minhas peças e gostaria de finalizar o pedido.`,
     "",
     `*Pedido ${formatOrderNumber(o.number)}*`,
     `Cliente: ${o.customerName}`,

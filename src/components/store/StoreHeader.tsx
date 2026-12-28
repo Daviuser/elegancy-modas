@@ -1,5 +1,6 @@
 "use client";
 
+import { Emblem } from "@/components/brand/Emblem";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -12,9 +13,12 @@ type Props = { storeName: string; categories: { name: string; slug: string }[] }
 function Wordmark({ storeName, className }: { storeName: string; className?: string }) {
   const [first, ...rest] = storeName.split(" ");
   return (
-    <span className={cn("font-display leading-none tracking-[0.01em]", className)}>
-      {first}
-      {rest.length > 0 ? <span className="hidden italic text-wine min-[400px]:inline"> {rest.join(" ")}</span> : null}
+    <span className={cn("inline-flex items-center gap-2 uppercase", className)}>
+      <Emblem size={44} className="hidden sm:block" />
+      <span className="flex flex-col items-center font-display leading-none tracking-[0.12em]">
+        {first}
+        <span className="mt-1 font-sans text-[8px] font-semibold tracking-[0.28em]">{rest.join(" ")}</span>
+      </span>
     </span>
   );
 }
@@ -58,11 +62,12 @@ export function StoreHeader({ storeName, categories }: Props) {
   function submitSearch(e: React.FormEvent) {
     e.preventDefault();
     const q = query.trim();
+    setSearch(false);
     router.push(q ? `/catalogo?q=${encodeURIComponent(q)}` : "/catalogo");
   }
 
-  const icon = "grid h-11 w-11 place-items-center transition-colors duration-300 hover:text-wine active:scale-95";
-  const nav = "link-underline pb-0.5 text-[13px] tracking-[0.06em] text-ink";
+  const icon = "grid h-11 w-11 place-items-center transition-colors duration-300 hover:text-gold-500 active:scale-95";
+  const nav = "link-underline pb-0.5 max-w-32 truncate text-xs uppercase tracking-widest text-ink";
   const mainLinks = [
     { href: "/", label: "Início" },
     { href: "/catalogo?ordem=novidades", label: "Novidades" },
@@ -71,16 +76,16 @@ export function StoreHeader({ storeName, categories }: Props) {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/90 backdrop-blur-md">
-        <div className="mx-auto grid h-16 max-w-[90rem] grid-cols-[1fr_auto_1fr] items-center px-2 sm:px-6 lg:h-20 lg:px-8">
+      <header className="sticky top-0 z-40 border-b border-line/70 bg-paper">
+        <div className="mx-auto grid h-16 max-w-[90rem] grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center px-2 sm:px-6 lg:h-20 lg:px-8">
           <div className="flex items-center">
             <button type="button" className={cn(icon, "xl:hidden")} onClick={() => setMenu(true)} aria-label="Abrir menu" aria-expanded={menu}>
               <Menu size={22} strokeWidth={1.4} />
             </button>
-            <nav aria-label="Principal" className="hidden items-center gap-8 xl:flex">
+            <nav aria-label="Principal" className="hidden min-w-0 items-center gap-5 pr-4 xl:flex">
               <Link href="/catalogo?ordem=novidades" className={nav}>Novidades</Link>
               <Link href="/catalogo" className={nav}>Catálogo</Link>
-              {categories.slice(0, 4).map((c) => (
+              {categories.slice(0, 2).map((c) => (
                 <Link key={c.slug} href={`/catalogo?categoria=${c.slug}`} className={nav}>
                   {c.name}
                 </Link>
@@ -99,7 +104,7 @@ export function StoreHeader({ storeName, categories }: Props) {
             <Link href="/carrinho" className={cn(icon, "relative")} aria-label={`Sacola${ready && count > 0 ? `, ${count} item(ns)` : ""}`}>
               <ShoppingBag size={21} strokeWidth={1.4} />
               {ready && count > 0 ? (
-                <span key={count} className="animate-pop absolute right-1 top-1.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-wine px-1 text-[10px] font-medium leading-none text-paper">
+                <span key={count} className="animate-pop absolute right-1 top-1.5 grid h-[17px] min-w-[17px] place-items-center rounded-full bg-sea px-1 text-[10px] font-medium leading-none text-paper">
                   {count}
                 </span>
               ) : null}
@@ -126,9 +131,9 @@ export function StoreHeader({ storeName, categories }: Props) {
               maxLength={80}
               autoComplete="off"
               tabIndex={search ? 0 : -1}
-              className="h-12 w-full border-b border-ink bg-transparent font-display text-2xl placeholder:italic placeholder:text-mute focus:outline-none"
+              className="h-12 min-w-0 w-full border-b border-ink bg-transparent font-display text-2xl placeholder:italic placeholder:text-mute focus:outline-none"
             />
-            <button type="submit" tabIndex={search ? 0 : -1} aria-label="Buscar" className="grid h-12 w-12 shrink-0 place-items-center bg-ink text-paper transition-colors hover:bg-wine active:scale-95">
+            <button type="submit" tabIndex={search ? 0 : -1} aria-label="Buscar" className="grid h-12 w-12 shrink-0 place-items-center bg-ink text-paper transition-colors hover:bg-sea active:scale-95">
               <ArrowRight size={20} strokeWidth={1.5} />
             </button>
           </form>
@@ -147,8 +152,8 @@ export function StoreHeader({ storeName, categories }: Props) {
       {/* Menu em tela cheia (celular e tablet) */}
       <div
         className={cn(
-          "fixed inset-0 z-50 overflow-y-auto bg-paper transition-[opacity,visibility] duration-400 xl:hidden",
-          menu ? "visible opacity-100" : "invisible opacity-0",
+          "fixed inset-0 z-50 overflow-y-auto bg-ink text-paper transition-[opacity,visibility,transform] duration-400 xl:hidden",
+          menu ? "visible translate-x-0 opacity-100" : "invisible -translate-x-full opacity-0",
         )}
         aria-hidden={!menu}
         role="dialog"
@@ -162,10 +167,10 @@ export function StoreHeader({ storeName, categories }: Props) {
             </button>
           </div>
 
-          <ul className="mt-8 space-y-1">
+          <ul className="mt-8 space-y-1 text-champagne">
             {mainLinks.map((l, i) => (
               <li key={l.label} className={cn("transition-[opacity,transform] duration-500 ease-soft", menu ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0")} style={{ transitionDelay: menu ? `${90 + i * 55}ms` : "0ms" }}>
-                <Link href={l.href} tabIndex={menu ? 0 : -1} className="block py-2 font-display text-5xl leading-tight active:text-wine">
+                <Link onClick={() => setMenu(false)} href={l.href} tabIndex={menu ? 0 : -1} className="block py-2 font-display text-5xl leading-tight active:text-sea">
                   {l.label}
                 </Link>
               </li>
@@ -174,11 +179,11 @@ export function StoreHeader({ storeName, categories }: Props) {
 
           {categories.length > 0 ? (
             <div className={cn("mt-10 transition-opacity duration-500", menu ? "opacity-100 delay-300" : "opacity-0")}>
-              <p className="font-display text-lg italic text-wine">Categorias</p>
-              <ul className="mt-3 divide-y divide-line border-y border-line">
+              <p className="font-display text-lg italic text-champagne">Categorias</p>
+              <ul className="mt-3 divide-y divide-paper/20 border-y border-paper/20">
                 {categories.map((c) => (
                   <li key={c.slug}>
-                    <Link href={`/catalogo?categoria=${c.slug}`} tabIndex={menu ? 0 : -1} className="flex items-center justify-between py-4 text-base">
+                    <Link href={`/catalogo?categoria=${c.slug}`} onClick={() => setMenu(false)} tabIndex={menu ? 0 : -1} className="flex items-center justify-between py-4 text-base">
                       {c.name}
                       <ArrowRight size={16} strokeWidth={1.4} className="text-mute" />
                     </Link>

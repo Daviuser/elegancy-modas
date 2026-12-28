@@ -1,4 +1,4 @@
-// Elegancy Modas — schema do banco (PostgreSQL / Neon)
+// Solare Beach Fashion — schema do banco (PostgreSQL / Neon)
 // Valores monetários: Decimal(10,2). Estoque: sempre por variação (tamanho + cor).
 
 generator client {
@@ -233,7 +233,7 @@ model StockMovement {
 // Registro único (id fixo "default").
 model StoreSettings {
   id             String   @id @default("default")
-  storeName      String   @default("Elegancy Modas")
+  storeName      String   @default("Solare Beach Fashion")
   whatsappNumber String?
   email          String?
   instagram      String?

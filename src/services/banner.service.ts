@@ -46,6 +46,6 @@ export async function getActiveBanner() {
       AND: [{ OR: [{ endsAt: null }, { endsAt: { gte: now } }] }],
     },
     orderBy: [{ position: "asc" }, { createdAt: "desc" }],
-    select: { id: true, title: true, subtitle: true, linkUrl: true, imageUrl: true },
+    select: { id: true, title: true, subtitle: true, linkUrl: true, imageUrl: true, mobileImageUrl: true },
   });
 }

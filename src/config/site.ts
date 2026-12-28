@@ -1,5 +1,5 @@
 export const siteConfig = {
-  name: "Elegancy Modas",
-  description: "Moda feminina com elegância e cuidado em cada detalhe.",
+  name: "Solare Beach Fashion",
+  description: "Solare Beach Fashion | Moda praia para seus dias de sol. Explore as coleções e monte sua sacola para finalizar pelo WhatsApp.",
   locale: "pt-BR",
 } as const;

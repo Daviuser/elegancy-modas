@@ -1,4 +1,4 @@
-# Elegancy Modas — Etapas 1, 2 e 3 (fundação, catálogo/estoque e loja com pedidos)
+# Solare Beach Fashion — Etapas 1, 2 e 3 (fundação, catálogo/estoque e loja com pedidos)
 
 Loja virtual de roupas com catálogo público, painel administrativo e pedidos pelo WhatsApp.
 Esta etapa entrega **somente a base técnica**: estrutura, banco de dados, autenticação administrativa e painel com navegação. Catálogo, carrinho e pedidos chegam nas próximas etapas.

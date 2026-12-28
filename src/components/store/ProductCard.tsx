@@ -43,24 +43,24 @@ export function ProductCard({ product, priority = false, variant = "default" }: 
           <div className="grid h-full place-items-center font-display text-3xl italic text-mute/60">{name.slice(0, 1)}</div>
         )}
 
-        <div className="absolute left-0 top-3 flex flex-col items-start gap-1.5">
+        <div className="absolute left-2 top-2 flex flex-col items-start gap-1.5">
           {!available ? (
             <span className="bg-paper px-3 py-1 text-[11px] tracking-[0.08em] text-ink-soft">ESGOTADO</span>
           ) : discount > 0 ? (
-            <span className="bg-wine px-3 py-1 text-[11px] tracking-[0.08em] text-paper">-{discount}%</span>
+            <span className="bg-sea px-3 py-1 text-[11px] tracking-[0.08em] text-paper">-{discount}%</span>
           ) : null}
         </div>
       </div>
 
-      <div className="mt-3.5 flex items-start justify-between gap-3">
-        <h3 className={cn("font-display leading-snug transition-colors duration-300 group-hover:text-wine", feature ? "text-3xl" : "text-lg sm:text-xl")}>
+      <div className="mt-4 border-b border-line pb-4">
+        <h3 className={cn("wrap-anywhere font-display font-medium leading-snug transition-colors duration-300 group-hover:text-sea", feature ? "text-3xl" : "text-xl sm:text-2xl")}>
           {name}
         </h3>
-        <p className="shrink-0 pt-1 text-sm">
+        <p className="pt-1 tabular-nums text-sm">
           {promoPrice !== null && available ? (
             <>
-              <span className="block text-right font-medium text-wine">{formatBRL(promoPrice)}</span>
-              <span className="block text-right text-xs text-mute line-through">{formatBRL(price)}</span>
+              <span className="block inline-block mr-2 font-medium text-sea">{formatBRL(promoPrice)}</span>
+              <span className="block inline-block mr-2 text-xs text-mute line-through">{formatBRL(price)}</span>
             </>
           ) : (
             <span className="text-ink-soft">{formatBRL(promoPrice ?? price)}</span>

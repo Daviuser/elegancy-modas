@@ -1,34 +1,25 @@
 @import "tailwindcss";
 
-/*
-  Elegancy Modas — sistema de design
-  Direção: boutique editorial. Papel (off-white quente), tinta (quase preto) e um único acento vinho.
-  Tipografia: Bodoni Moda (títulos, itálico como assinatura) + Hanken Grotesk (interface).
-*/
 @theme {
-  --color-paper: #f5f1ea;
-  --color-paper-deep: #ebe5db;
-  --color-ink: #161311;
-  --color-ink-soft: #5e574f;
-  --color-mute: #8b8379;
-  --color-line: #d9d1c4;
-  --color-wine: #6e2433;
-  --color-wine-deep: #531b27;
-  --color-wine-soft: #f0e2e3;
-
-  /* Apelidos legados: o painel administrativo e componentes antigos continuam funcionando
-     e herdam a nova paleta sem alterações. Prefira os nomes novos acima. */
-  --color-ivory: #f5f1ea;
-  --color-beige-100: #eee8de;
-  --color-beige-200: #e2dace;
-  --color-beige-300: #cfc5b6;
-  --color-gold-400: #9a4a57;
-  --color-gold-500: #7f2e3e;
-  --color-gold-600: #6e2433;
-
-  --font-display: var(--font-bodoni), "Bodoni 72", Didot, "Times New Roman", serif;
-  --font-sans: var(--font-hanken), system-ui, -apple-system, "Segoe UI", sans-serif;
-
+  --color-paper: #F7F3EB;
+  --color-paper-deep: #ede7da;
+  --color-ink: #0C2C25;
+  --color-ink-soft: #425d54;
+  --color-mute: #606e66;
+  --color-line: #d7d3c5;
+  --color-sea: #22594b;
+  --color-sea-deep: #0C2C25;
+  --color-sea-soft: #e0ebe4;
+  --color-ivory: #F7F3EB;
+  --color-beige-100: #eeeade;
+  --color-beige-200: #dfdbc9;
+  --color-beige-300: #c5bfae;
+  --color-champagne: #DCC69A;
+  --color-gold-400: #947743;
+  --color-gold-500: #806330;
+  --color-gold-600: #715428;
+  --font-display: "Cormorant Garamond Variable", Georgia, serif;
+  --font-sans: "Manrope Variable", system-ui, sans-serif;
   --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
 
   --animate-rise: rise 0.9s var(--ease-soft) both;
@@ -81,8 +72,8 @@
     -webkit-font-smoothing: antialiased;
     overflow-x: clip; /* garante ausência de rolagem horizontal sem quebrar elementos sticky */
   }
-  ::selection { background: var(--color-wine); color: var(--color-paper); }
-  :focus-visible { outline: 2px solid var(--color-wine); outline-offset: 3px; }
+  ::selection { background: var(--color-sea); color: var(--color-paper); }
+  :focus-visible { outline: 2px solid var(--color-sea); outline-offset: 3px; }
   img { -webkit-user-drag: none; }
 }
 
@@ -127,4 +118,42 @@ details[open] > .details-panel { animation: rise 0.45s var(--ease-soft) both; }
     transition-delay: 0ms !important;
   }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+.eyebrow {
+  font: 600 0.68rem/1.5 var(--font-sans);
+  letter-spacing: .22em;
+  text-transform: uppercase;
+}
+.solare-hero {
+  display: grid;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  align-items: center;
+}
+.hero-copy {
+  padding: 2rem 6vw 2.75rem;
+  overflow-wrap: anywhere;
+}
+.hero-copy em { color: var(--color-champagne); }
+.hero-photo {
+  position: relative;
+  overflow: hidden;
+  order: -1;
+  height: clamp(17rem, 46svh, 33rem);
+  animation: fade .7s ease-out both;
+}
+@media (min-width: 48rem) {
+  .solare-hero { grid-template-columns: 46fr 54fr; }
+  .hero-copy { padding: 5rem 4vw 5rem max(5vw, (100vw - 86rem)/2); }
+  .hero-photo {
+    order: 0;
+    height: 100%;
+    min-height: clamp(33rem, 71svh, 52rem);
+  }
+}
+@layer base {
+  button:enabled { cursor: pointer; }
+  h1, h2, h3 { overflow-wrap: anywhere; }
+  :focus-visible { outline-color: #ad8746; }
 }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { default: "Painel", template: "%s | Painel Elegancy" },
+  title: { default: "Painel Solare Beach Fashion", template: "%s | Painel Solare Beach Fashion" },
   robots: { index: false, follow: false },
 };
 

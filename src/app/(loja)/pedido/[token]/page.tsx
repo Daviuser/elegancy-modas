@@ -49,12 +49,12 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
       <CheckoutSteps current={3} />
 
       <div className="text-center">
-        <svg viewBox="0 0 52 52" className="mx-auto h-16 w-16 text-wine" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <svg viewBox="0 0 52 52" className="mx-auto h-16 w-16 text-sea" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
           <circle cx="26" cy="26" r="24" pathLength={1} strokeDasharray={1} className="animate-draw" />
           <path d="M15 27l8 8 15-17" pathLength={1} strokeDasharray={1} className="animate-draw" style={{ animationDelay: "0.5s" }} />
         </svg>
 
-        <p className="animate-rise mt-6 font-display text-lg italic text-wine" style={{ animationDelay: "0.4s" }}>Pedido registrado</p>
+        <p className="animate-rise mt-6 font-display text-lg italic text-sea" style={{ animationDelay: "0.4s" }}>Pedido registrado</p>
         <h1 className="animate-rise font-display text-6xl leading-none sm:text-8xl" style={{ animationDelay: "0.5s" }}>
           {formatOrderNumber(order.number)}
         </h1>
@@ -72,7 +72,7 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
             <p className="mt-3 text-xs text-ink-soft">Guarde esta página: você pode abrir o WhatsApp novamente a qualquer momento.</p>
           </>
         ) : (
-          <p className="mt-8 text-wine">O WhatsApp da loja não está configurado. Entre em contato informando o número do pedido.</p>
+          <p className="mt-8 text-sea">O WhatsApp da loja não está configurado. Entre em contato informando o número do pedido.</p>
         )}
       </div>
 
@@ -98,7 +98,7 @@ export default async function OrderConfirmationPage({ params, searchParams }: Pr
       <ol className="mt-12 grid gap-6 sm:grid-cols-3">
         {next.map((text, i) => (
           <li key={text} className="flex gap-3 sm:block">
-            <span className="font-display text-4xl italic leading-none text-wine">{i + 1}</span>
+            <span className="font-display text-4xl italic leading-none text-sea">{i + 1}</span>
             <p className="text-sm text-ink-soft sm:mt-2">{text}</p>
           </li>
         ))}

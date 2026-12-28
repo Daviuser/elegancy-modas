@@ -44,7 +44,7 @@ export function CatalogFilters({ categoria, q, min, max, ordem, activeCount }: P
       >
         <SlidersHorizontal size={16} strokeWidth={1.4} />
         Filtrar e ordenar
-        {activeCount > 0 ? <span className="grid h-5 min-w-5 place-items-center rounded-full bg-wine px-1 text-[11px] text-paper">{activeCount}</span> : null}
+        {activeCount > 0 ? <span className="grid h-5 min-w-5 place-items-center rounded-full bg-sea px-1 text-[11px] text-paper">{activeCount}</span> : null}
       </button>
 
       <div className={cn("fixed inset-0 z-50", open ? "visible" : "invisible delay-300")} aria-hidden={!open}>
@@ -59,7 +59,7 @@ export function CatalogFilters({ categoria, q, min, max, ordem, activeCount }: P
         >
           <div className="flex h-16 shrink-0 items-center justify-between border-b border-line px-6">
             <p className="font-display text-2xl">Filtrar e ordenar</p>
-            <button type="button" onClick={() => setOpen(false)} aria-label="Fechar" tabIndex={open ? 0 : -1} className="-mr-2 grid h-11 w-11 place-items-center hover:text-wine">
+            <button type="button" onClick={() => setOpen(false)} aria-label="Fechar" tabIndex={open ? 0 : -1} className="-mr-2 grid h-11 w-11 place-items-center hover:text-sea">
               <X size={22} strokeWidth={1.4} />
             </button>
           </div>
@@ -79,7 +79,7 @@ export function CatalogFilters({ categoria, q, min, max, ordem, activeCount }: P
                   {sorts.map((s) => (
                     <label key={s.value} className="flex cursor-pointer items-center justify-between py-3.5 text-base">
                       {s.label}
-                      <input type="radio" name="ordem" value={s.value} defaultChecked={ordem === s.value} tabIndex={open ? 0 : -1} className="h-4 w-4 accent-[var(--color-wine)]" />
+                      <input type="radio" name="ordem" value={s.value} defaultChecked={ordem === s.value} tabIndex={open ? 0 : -1} className="h-4 w-4 accent-[var(--color-sea)]" />
                     </label>
                   ))}
                 </div>
@@ -98,7 +98,7 @@ export function CatalogFilters({ categoria, q, min, max, ordem, activeCount }: P
               <a href="/catalogo" tabIndex={open ? 0 : -1} className="grid h-12 place-items-center px-6 text-sm text-ink-soft underline underline-offset-4 hover:text-ink">
                 Limpar
               </a>
-              <button type="submit" tabIndex={open ? 0 : -1} className="h-12 bg-ink text-sm tracking-[0.03em] text-paper transition-[background-color,transform] duration-300 hover:bg-wine active:scale-[0.98]">
+              <button type="submit" tabIndex={open ? 0 : -1} className="h-12 bg-ink text-sm tracking-[0.03em] text-paper transition-[background-color,transform] duration-300 hover:bg-sea active:scale-[0.98]">
                 Ver resultados
               </button>
             </div>

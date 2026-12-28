@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = await getProductBySlug(slug);
   if (!p) return { title: "Produto não encontrado" };
-  const description = p.description?.slice(0, 160) ?? `${p.name} — Elegancy Modas`;
+  const description = p.description?.slice(0, 160) ?? `${p.name} — Solare Beach Fashion`;
   return {
     title: p.name,
     description,
@@ -73,11 +73,11 @@ export default async function ProductPage({ params }: Props) {
         <ProductGallery images={product.images} name={product.name} />
 
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="font-display text-lg italic text-wine">{product.category.name}</p>
+          <p className="eyebrow text-gold-600">{product.category.name}</p>
           <h1 className="mt-1 font-display text-[2.6rem] leading-[1.02] sm:text-6xl">{product.name}</h1>
           {product.sku ? <p className="mt-3 text-xs text-mute">Ref. {product.sku}</p> : null}
 
-          <div className="mt-7">
+          <div className="mt-7 border-t border-champagne pt-6">
             <ProductPurchase product={{ name: product.name, price: product.price, promoPrice: product.promoPrice, variants: product.variants }} />
           </div>
 

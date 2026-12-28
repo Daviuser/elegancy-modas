@@ -32,7 +32,7 @@ async function main() {
   await prisma.storeSettings.upsert({
     where: { id: "default" },
     update: {},
-    create: { id: "default", storeName: "Elegancy Modas", whatsappNumber: whatsapp },
+    create: { id: "default", storeName: "Solare Beach Fashion", whatsappNumber: whatsapp },
   });
 
   console.log(`✔ Administradora pronta: ${admin.email}`);

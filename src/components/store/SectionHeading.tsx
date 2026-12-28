@@ -7,7 +7,7 @@ export function SectionHeading({ title, href, linkLabel = "Ver tudo", kicker }: 
   return (
     <div className="mb-8 flex items-end justify-between gap-6 sm:mb-12">
       <div>
-        {kicker ? <p className="mb-2 font-display text-lg italic text-wine">{kicker}</p> : null}
+        {kicker ? <p className="eyebrow mb-3 text-gold-600">{kicker}</p> : null}
         <h2 className="font-display text-4xl leading-[1.02] sm:text-6xl">{title}</h2>
       </div>
       {href ? (

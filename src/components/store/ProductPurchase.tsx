@@ -76,9 +76,9 @@ export function ProductPurchase({ product }: Props) {
     <p className="flex flex-wrap items-baseline gap-x-3">
       {product.promoPrice !== null ? (
         <>
-          <span className="font-display text-4xl text-wine">{formatBRL(product.promoPrice)}</span>
+          <span className="font-display text-4xl text-sea">{formatBRL(product.promoPrice)}</span>
           <span className="text-lg text-mute line-through">{formatBRL(product.price)}</span>
-          <span className="bg-wine px-2.5 py-1 text-[11px] tracking-[0.08em] text-paper">-{discount}%</span>
+          <span className="bg-sea px-2.5 py-1 text-[11px] tracking-[0.08em] text-paper">-{discount}%</span>
         </>
       ) : (
         <span className="font-display text-4xl">{formatBRL(product.price)}</span>
@@ -148,7 +148,7 @@ export function ProductPurchase({ product }: Props) {
                 </button>
               ))}
             </div>
-            <p key={`${color}-${size}`} className={cn("animate-fade mt-3 text-sm", selected && selected.stock > 0 ? "text-ink-soft" : "text-wine")} aria-live="polite">
+            <p key={`${color}-${size}`} className={cn("animate-fade mt-3 text-sm", selected && selected.stock > 0 ? "text-ink-soft" : "text-sea")} aria-live="polite">
               {availability}
               {inCart > 0 ? ` · ${inCart} na sacola` : ""}
             </p>
@@ -156,11 +156,11 @@ export function ProductPurchase({ product }: Props) {
 
           <div className="flex items-stretch gap-3">
             <div className="flex items-center border border-line" role="group" aria-label="Quantidade">
-              <button type="button" aria-label="Diminuir quantidade" className="grid h-14 w-12 place-items-center transition-colors hover:text-wine disabled:opacity-30" disabled={qty <= 1} onClick={() => setQty((q) => Math.max(1, q - 1))}>
+              <button type="button" aria-label="Diminuir quantidade" className="grid h-14 w-12 place-items-center transition-colors hover:text-sea disabled:opacity-30" disabled={qty <= 1} onClick={() => setQty((q) => Math.max(1, q - 1))}>
                 <Minus size={16} strokeWidth={1.5} />
               </button>
               <span key={qty} className="animate-fade w-8 text-center" aria-live="polite">{Math.min(qty, Math.max(room, 1))}</span>
-              <button type="button" aria-label="Aumentar quantidade" className="grid h-14 w-12 place-items-center transition-colors hover:text-wine disabled:opacity-30" disabled={qty >= room} onClick={() => setQty((q) => Math.min(room, q + 1))}>
+              <button type="button" aria-label="Aumentar quantidade" className="grid h-14 w-12 place-items-center transition-colors hover:text-sea disabled:opacity-30" disabled={qty >= room} onClick={() => setQty((q) => Math.min(room, q + 1))}>
                 <Plus size={16} strokeWidth={1.5} />
               </button>
             </div>
@@ -172,7 +172,7 @@ export function ProductPurchase({ product }: Props) {
               disabled={!canAdd && !added}
               className={cn(
                 "inline-flex h-14 flex-1 items-center justify-center gap-2.5 px-6 text-[15px] tracking-[0.03em] text-paper transition-[background-color,transform] duration-300 ease-soft active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50",
-                added ? "bg-wine" : "bg-ink hover:bg-wine",
+                added ? "bg-sea" : "bg-ink hover:bg-sea",
               )}
             >
               {ctaLabel}
@@ -203,7 +203,7 @@ export function ProductPurchase({ product }: Props) {
             <p className="truncate font-display text-lg">{product.name}</p>
             <p className="truncate text-xs text-ink-soft">{selected ? `${selected.colorName} · ${selected.size}` : availability}</p>
           </div>
-          <button type="button" tabIndex={barVisible ? 0 : -1} onClick={addToCart} disabled={!canAdd && !added} className={cn("h-12 shrink-0 px-6 text-sm text-paper transition-colors duration-300 active:scale-[0.98] disabled:opacity-50", added ? "bg-wine" : "bg-ink")}>
+          <button type="button" tabIndex={barVisible ? 0 : -1} onClick={addToCart} disabled={!canAdd && !added} className={cn("h-12 shrink-0 px-6 text-sm text-paper transition-colors duration-300 active:scale-[0.98] disabled:opacity-50", added ? "bg-sea" : "bg-ink")}>
             {added ? "Adicionado" : "Adicionar"}
           </button>
         </div>

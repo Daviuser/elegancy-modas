@@ -1,3 +1,4 @@
+import { Emblem } from "@/components/brand/Emblem";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { X } from "lucide-react";
@@ -11,7 +12,7 @@ import { listNavCategories, listStoreProducts, STORE_PER_PAGE, type StoreSort } 
 
 export const metadata: Metadata = {
   title: "Catálogo",
-  description: "Explore todas as peças da Elegancy Modas.",
+  description: "Explore todas as peças da Solare Beach Fashion.",
   alternates: { canonical: "/catalogo" },
 };
 
@@ -57,14 +58,14 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
 
   const pill = (on: boolean) =>
     cn(
-      "shrink-0 border px-5 py-2.5 text-sm transition-colors duration-300 active:scale-[0.98]",
+      "shrink-0 rounded-full border px-5 py-2.5 text-sm transition-colors duration-300 active:scale-[0.98]",
       on ? "border-ink bg-ink text-paper" : "border-line hover:border-ink",
     );
 
   return (
     <div className="mx-auto max-w-[90rem] px-4 pb-8 pt-10 sm:px-8 lg:pt-16">
-      <header>
-        <p className="font-display text-lg italic text-wine">{current ? "Categoria" : "Coleção"}</p>
+      <header className="text-center">
+        <p className="font-display text-lg italic text-sea">{current ? "Categoria" : "Coleção"}</p>
         <h1 className="mt-1 font-display text-5xl leading-none sm:text-7xl">{current ? current.name : "Catálogo"}</h1>
       </header>
 
@@ -85,13 +86,14 @@ export default async function CatalogPage({ searchParams }: { searchParams: Prom
         {chips.map((c) => (
           <Link key={c.label} href={c.to} className="group inline-flex items-center gap-1.5 bg-paper-deep py-1.5 pl-3 pr-2 transition-colors hover:bg-line" aria-label={`Remover filtro ${c.label}`}>
             {c.label}
-            <X size={14} className="text-ink-soft transition-colors group-hover:text-wine" />
+            <X size={14} className="text-ink-soft transition-colors group-hover:text-sea" />
           </Link>
         ))}
       </div>
 
       {items.length === 0 ? (
-        <div className="py-28 text-center">
+        <div className="py-20 text-center">
+          <Emblem size={90} className="mx-auto mb-4" />
           <p className="font-display text-4xl">Nenhuma peça encontrada</p>
           <p className="mt-3 text-ink-soft">Tente outros termos ou remova alguns filtros.</p>
           <Link href="/catalogo" className="link-underline mt-6 inline-block pb-0.5">Ver todo o catálogo</Link>

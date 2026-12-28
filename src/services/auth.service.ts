@@ -8,7 +8,7 @@ const GENERIC_ERROR = "E-mail ou senha incorretos.";
 
 // Hash descartável: mantém o tempo de resposta parecido quando o e-mail não existe.
 let dummyHash: string | undefined;
-const getDummyHash = () => (dummyHash ??= bcrypt.hashSync("elegancy-dummy-password", 12));
+const getDummyHash = () => (dummyHash ??= bcrypt.hashSync("solare-dummy-password", 12));
 
 export type AuthResult =
   | { ok: true; admin: { id: string; tokenVersion: number } }

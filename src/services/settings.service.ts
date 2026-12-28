@@ -12,7 +12,7 @@ export type StoreSettingsData = {
 };
 
 const DEFAULTS: StoreSettingsData = {
-  storeName: "Elegancy Modas",
+  storeName: "Solare Beach Fashion",
   whatsappNumber: null,
   email: null,
   instagram: null,
@@ -25,7 +25,7 @@ export async function getStoreSettings(): Promise<StoreSettingsData> {
   const s = await db.storeSettings.findUnique({ where: { id: "default" } });
   if (!s) return DEFAULTS;
   return {
-    storeName: s.storeName,
+    storeName: /^elegancy modas$/i.test(s.storeName.trim()) ? DEFAULTS.storeName : s.storeName,
     whatsappNumber: s.whatsappNumber,
     email: s.email,
     instagram: s.instagram,

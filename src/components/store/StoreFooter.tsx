@@ -1,3 +1,4 @@
+import { Emblem } from "@/components/brand/Emblem";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { normalizeWhatsAppNumber } from "@/lib/whatsapp";
@@ -13,16 +14,17 @@ export function StoreFooter({ settings, categories }: Props) {
   return (
     <footer className="bg-ink text-paper">
       <div className="mx-auto max-w-[90rem] px-4 pb-10 pt-16 sm:px-8 lg:pt-24">
-        <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div className="grid gap-10 wrap-anywhere sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <p className="font-display text-5xl leading-none sm:text-6xl">
+            <Emblem size={68} />
+            <p className="font-display text-5xl uppercase tracking-widest">
               {first}
-              {rest.length > 0 ? <span className="italic text-paper/60"> {rest.join(" ")}</span> : null}
+              {rest.length > 0 ? <span className="block font-sans text-xs tracking-[0.36em] text-champagne"> {rest.join(" ")}</span> : null}
             </p>
             {settings.about ? <p className="mt-6 max-w-sm leading-relaxed text-paper/70">{settings.about}</p> : null}
             {wa ? (
               <a
-                href={`https://wa.me/${wa}`}
+                href={`https://wa.me/${wa}?text=${encodeURIComponent("Olá, " + settings.storeName + "! Preciso de ajuda para escolher uma peça.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group mt-8 inline-flex h-12 items-center gap-2 border border-paper/40 px-6 text-sm transition-colors duration-300 hover:border-paper hover:bg-paper hover:text-ink"
@@ -34,7 +36,7 @@ export function StoreFooter({ settings, categories }: Props) {
           </div>
 
           <div>
-            <p className="font-display text-xl italic text-paper/60">Explore</p>
+            <p className="font-display text-xl italic text-champagne">Explore</p>
             <ul className="mt-5 space-y-3 text-sm">
               <li><Link href="/catalogo?ordem=novidades" className={link}>Novidades</Link></li>
               <li><Link href="/catalogo" className={link}>Catálogo completo</Link></li>
@@ -43,7 +45,7 @@ export function StoreFooter({ settings, categories }: Props) {
           </div>
 
           <div>
-            <p className="font-display text-xl italic text-paper/60">Categorias</p>
+            <p className="font-display text-xl italic text-champagne">Categorias</p>
             <ul className="mt-5 space-y-3 text-sm">
               {categories.slice(0, 7).map((c) => (
                 <li key={c.slug}><Link href={`/catalogo?categoria=${c.slug}`} className={link}>{c.name}</Link></li>
@@ -52,7 +54,7 @@ export function StoreFooter({ settings, categories }: Props) {
           </div>
 
           <div>
-            <p className="font-display text-xl italic text-paper/60">Contato</p>
+            <p className="font-display text-xl italic text-champagne">Contato</p>
             <ul className="mt-5 space-y-3 text-sm text-paper/75">
               {wa ? <li>WhatsApp +{wa.slice(0, 2)} {wa.slice(2)}</li> : null}
               {settings.email ? (

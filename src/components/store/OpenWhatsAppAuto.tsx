@@ -30,7 +30,7 @@ export function OpenWhatsAppAuto({ url, enabled }: { url: string; enabled: boole
         <>
           <p className="text-sm text-ink-soft">Abrindo o WhatsApp com o seu pedido…</p>
           <div className="mt-3 h-px bg-line">
-            <div className="animate-progress h-full origin-left bg-wine" />
+            <div className="animate-progress h-full origin-left bg-sea" />
           </div>
         </>
       ) : (

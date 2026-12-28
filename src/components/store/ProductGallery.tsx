@@ -87,10 +87,10 @@ export function ProductGallery({ images, name }: { images: Img[]; name: string }
 
         {images.length > 1 ? (
           <>
-            <button type="button" onClick={() => go(index - 1)} aria-label="Foto anterior" className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center bg-paper/90 opacity-0 transition-opacity duration-300 hover:bg-paper group-hover:opacity-100 lg:grid">
+            <button type="button" onClick={() => go(index - 1)} aria-label="Foto anterior" className="absolute left-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-paper/90 opacity-0 transition-opacity duration-300 hover:bg-paper group-hover:opacity-100 lg:grid">
               <ChevronLeft size={20} strokeWidth={1.4} />
             </button>
-            <button type="button" onClick={() => go(index + 1)} aria-label="Próxima foto" className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center bg-paper/90 opacity-0 transition-opacity duration-300 hover:bg-paper group-hover:opacity-100 lg:grid">
+            <button type="button" onClick={() => go(index + 1)} aria-label="Próxima foto" className="absolute right-3 top-1/2 hidden h-11 w-11 -translate-y-1/2 place-items-center rounded-full bg-paper/90 opacity-0 transition-opacity duration-300 hover:bg-paper group-hover:opacity-100 lg:grid">
               <ChevronRight size={20} strokeWidth={1.4} />
             </button>
             <div className="pointer-events-none absolute inset-x-0 bottom-4 flex justify-center gap-1.5 lg:hidden" aria-hidden>

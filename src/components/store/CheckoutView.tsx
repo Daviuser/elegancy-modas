@@ -1,5 +1,6 @@
 "use client";
 
+import { Emblem } from "@/components/brand/Emblem";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -50,10 +51,11 @@ export function CheckoutView() {
       </div>
     );
   }
-  if (error) return <p className="py-20 text-center text-wine" role="alert">{error}</p>;
+  if (error) return <p className="py-20 text-center text-sea" role="alert">{error}</p>;
   if (!lines || lines.length === 0) {
     return (
       <div className="animate-rise py-20 text-center">
+        <Emblem size={90} className="mx-auto mb-5" />
         <p className="font-display text-5xl">Sua sacola está vazia</p>
         <Link href="/catalogo" className={buttonClass("primary", "mt-8 h-14 px-10")}>Explorar o catálogo</Link>
       </div>
@@ -117,7 +119,7 @@ export function CheckoutView() {
           <ol className="mt-6 max-w-lg space-y-5">
             {howItWorks.map((text, i) => (
               <li key={text} className="flex gap-4">
-                <span className="font-display text-3xl italic leading-none text-wine">{i + 1}</span>
+                <span className="font-display text-3xl italic leading-none text-sea">{i + 1}</span>
                 <p className="pt-1 text-ink-soft">{text}</p>
               </li>
             ))}
@@ -129,11 +131,11 @@ export function CheckoutView() {
         </Link>
       </div>
 
-      <aside className="h-fit bg-paper-deep p-6 sm:p-8 lg:sticky lg:top-28">
+      <aside className="h-fit border-t-4 border-champagne bg-white/70 shadow-sm p-5 sm:p-8 lg:sticky lg:top-28">
         <h2 className="font-display text-3xl">Resumo do pedido</h2>
         <ul className="mt-6 divide-y divide-ink/10">
           {lines.map((l) => (
-            <li key={l.variantId} className="grid grid-cols-[64px_1fr_auto] gap-4 py-4">
+            <li key={l.variantId} className="grid grid-cols-[48px_minmax(0,1fr)_auto] gap-2 wrap-anywhere sm:grid-cols-[64px_1fr_auto] sm:gap-4 py-4">
               <div className="relative aspect-[3/4] overflow-hidden bg-paper">
                 {l.imageUrl ? <Image src={l.imageUrl} alt="" fill sizes="64px" className="object-cover" /> : null}
               </div>
@@ -141,7 +143,7 @@ export function CheckoutView() {
                 <p className="font-display text-lg leading-tight">{l.name}</p>
                 <p className="mt-0.5 text-ink-soft">{l.colorName} · Tam. {l.size}</p>
                 <p className="text-ink-soft">{l.quantity} × {formatBRL(l.unitPrice)}</p>
-                {l.issue ? <p className="mt-1 text-wine">{l.issue}</p> : null}
+                {l.issue ? <p className="mt-1 text-sea">{l.issue}</p> : null}
               </div>
               <p className="text-sm">{formatBRL(l.unitPrice * l.quantity)}</p>
             </li>
@@ -154,12 +156,12 @@ export function CheckoutView() {
         </div>
 
         {hasIssues ? (
-          <p className="mt-4 text-sm text-wine" role="alert">
+          <p className="mt-4 text-sm text-sea" role="alert">
             Há itens indisponíveis. <Link href="/carrinho" className="underline underline-offset-4">Revise a sacola</Link>.
           </p>
         ) : null}
         {problem ? (
-          <p key={errorKey} className="animate-shake mt-4 border border-wine/30 bg-wine-soft px-4 py-3 text-sm text-wine" role="alert">
+          <p key={errorKey} className="animate-shake mt-4 border border-sea/30 bg-sea-soft px-4 py-3 text-sm text-sea" role="alert">
             {problem}
           </p>
         ) : null}
@@ -171,7 +173,7 @@ export function CheckoutView() {
           className={cn(
             "mt-6 inline-flex h-14 w-full items-center justify-center gap-3 px-4 text-[13px] tracking-[0.08em] text-paper",
             "transition-[background-color,transform] duration-300 ease-soft active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50",
-            sending ? "bg-wine" : "bg-ink hover:bg-wine",
+            sending ? "bg-sea" : "bg-ink hover:bg-sea",
           )}
         >
           {sending ? (

@@ -90,7 +90,7 @@ export function BannerManager({ banners }: { banners: Banner[] }) {
       </form>
 
       {banners.length === 0 ? (
-        <p className="text-sm text-ink-soft">Nenhum banner. Enquanto não houver um ativo, a loja exibe a abertura com o emblema.</p>
+        <p className="text-sm text-ink-soft">Nenhum banner. Enquanto não houver um ativo, a loja exibe a primeira foto disponível da coleção.</p>
       ) : (
         <ul className="divide-y divide-beige-200 rounded-sm border border-beige-200 bg-white">
           {banners.map((b) => (
